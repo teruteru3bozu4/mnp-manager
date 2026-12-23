@@ -1,5 +1,5 @@
 // 更新のたびに CACHE_NAME の番号を上げる（上げないと端末に古い版が残ることがある）
-const CACHE_NAME='mnp-manager-v8';
+const CACHE_NAME='mnp-manager-v9';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png','./icon-192.png','./icon-512.png'];
 const WAIT_MS=4000; // 通信がこの時間より遅いときは、保存済みの画面を出す
 
