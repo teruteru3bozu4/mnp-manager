@@ -1,148 +1,508 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#172b4d">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a212c" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MNP管理">
 <title>MNP管理</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <style>
-:root{color-scheme:light dark;--bg:#f2f4f7;--card:#fff;--text:#202938;--muted:#667085;--line:#d7dde6;--field:#fff;--navy:#172b4d;--green:#137547;--red:#b42318;--shadow:0 2px 10px #172b4d0d}
-@media(prefers-color-scheme:dark){:root{--bg:#101722;--card:#192331;--text:#e7edf5;--muted:#a9b5c5;--line:#344153;--field:#111a26;--navy:#e7edf5;--green:#65d69a;--red:#ff8989;--shadow:0 2px 12px #0003}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
-header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 12px 10px}.head{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}h1{font-size:22px;margin:0;color:var(--navy)}h2{font-size:18px;color:var(--navy);margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}.wrap{max-width:1200px;margin:14px auto;padding:0 12px}.notice{font-size:12px;color:var(--muted);margin:6px 0}.panel,.metric,.contract{background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.panel{padding:14px;margin:14px 0}.dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{padding:12px}.metric small{display:block;color:var(--muted)}.metric strong{font-size:20px;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{min-width:0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}.field input,.field select,.field textarea,.search input,.search select{width:100%;min-width:0;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--field);color:var(--text);font:inherit}.field textarea{min-height:75px}.full{grid-column:1/-1}button{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);font:inherit;font-weight:650;cursor:pointer}button.primary{background:#172b4d;color:#fff;border-color:#172b4d}button.danger{color:var(--red);border-color:var(--red)}button.small{min-height:40px;padding:6px 9px;font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1 1 auto}.msg{display:none;padding:9px 11px;border-radius:9px;margin:9px 0;font-size:13px}.msg.show{display:block}.error{color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}.ok{color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--card))}.info{background:var(--bg)}.search{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.contract{padding:15px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.phone{font-weight:800;font-size:19px;overflow-wrap:anywhere;line-height:1.35}.status{font-size:12px;font-weight:700;padding:3px 7px;border-radius:6px;background:var(--bg);white-space:nowrap}.profit{font-size:22px;font-weight:800;margin:10px 0;padding:8px 10px;border-radius:8px;background:var(--bg)}.positive{color:var(--green)}.negative{color:var(--red)}.details{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.detail{min-width:0;padding:7px 8px;background:var(--bg);border-radius:7px}.detail small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}.detail div{white-space:pre-wrap;overflow-wrap:anywhere}.wide{grid-column:1/-1}.cardactions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.cardactions button{flex:1 1 calc(50% - 6px);min-width:0}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}.hidden{display:none!important}.rule{height:1px;background:var(--line);margin:12px 0}.historyitem{padding:12px;border:1px solid var(--line);border-radius:10px;margin:10px 0}.nameitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.nameitem input{width:100%;min-width:0;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--text)}footer{max-width:1200px;margin:14px auto;padding:0 12px;color:var(--muted);font-size:12px}
-@media(min-width:760px){.wrap{padding:0 18px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dash{grid-template-columns:repeat(4,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.search{grid-template-columns:2fr 1fr}.panel{padding:18px}}
-</style></head>
-<body>
-<header><div class="head"><h1>MNP管理</h1><div class="actions" style="margin:0"><button class="small" id="exportTop">CSV出力</button><button class="small" id="importTop">CSV取込</button><input id="csvFile" type="file" accept=".csv,text/csv" class="hidden"></div></div></header>
-<main class="wrap">
-<div class="notice">データはこの端末・ブラウザ内にのみ保存されます。定期的にCSVでバックアップしてください。</div><div class="notice">解約可能日は目安です。正式な条件・日付は各キャリアで確認してください。</div>
-<section class="dash">
-<div class="metric"><small>回線数（表示中）</small><strong id="count">0</strong></div><div class="metric"><small>利益合計（履歴含む）</small><strong id="totalProfit">¥0</strong></div><div class="metric"><small>契約中</small><strong id="active">0</strong></div><div class="metric"><small>解約可能・解約済</small><strong id="eligibleCount">0</strong></div>
-</section>
-<section class="panel" id="formPanel"><h2 id="formTitle">契約を追加</h2><div id="formMsg" class="msg" role="status"></div><div id="rollMsg" class="msg info"></div>
-<form id="form" autocomplete="off"><input id="editId" type="hidden"><input id="prevId" type="hidden">
-<div class="grid">
-<div class="field"><label for="phone">電話番号</label><input id="phone" type="tel" inputmode="numeric" placeholder="090-1234-5678"></div>
-<div class="field"><label for="reservation">MNP予約番号（文字列・先頭0保持）</label><input id="reservation" type="text" inputmode="numeric"></div>
-<div class="field"><label for="holder">契約者</label><select id="holder"></select><input id="holderNew" class="hidden" placeholder="契約者名を入力"></div>
-<div class="field"><label for="user">利用者名</label><select id="user"></select><input id="userNew" class="hidden" placeholder="利用者名を入力"></div>
-<div class="field"><label for="from">転出元キャリア</label><select id="from"></select><input id="fromNew" class="hidden" placeholder="転出元キャリアを入力"></div>
-<div class="field"><label for="to">転入先キャリア</label><select id="to"></select><input id="toNew" class="hidden" placeholder="転入先キャリアを入力"></div>
-<div class="field"><label for="date">契約日</label><input id="date" type="date"></div>
-<div class="field"><label for="plan">プラン</label><select id="plan"></select><input id="planNew" class="hidden" placeholder="プランを入力"></div>
-<div class="field"><label for="device">端末名</label><input id="device"></div>
-<div class="field"><label for="purchase">端末購入価格（円）</label><input id="purchase" type="text" inputmode="numeric"></div>
-<div class="field"><label for="sale">端末売却価格（円）</label><input id="sale" type="text" inputmode="numeric"></div>
-<div class="field"><label for="fee">事務手数料等（円）</label><input id="fee" type="text" inputmode="numeric"></div>
-<div class="field"><label for="monthly">月額料金（円）</label><input id="monthly" type="text" inputmode="numeric"></div>
-<div class="field"><label for="cb">特典・CB（円）</label><input id="cb" type="text" inputmode="numeric"></div>
-<div class="field"><label for="months">保有月数</label><input id="months" type="text" inputmode="numeric" value="6"></div>
-<div class="field"><label for="eligible">解約可能日（目安・自動計算）</label><input id="eligible" readonly></div>
-<div class="field"><label for="status">ステータス</label><select id="status"><option>契約中</option><option>解約可能</option><option>解約済</option><option>キャンセル</option></select></div>
-<div class="field full"><label for="memo">メモ</label><textarea id="memo"></textarea></div></div>
-<div class="notice">利益 ＝ 売却価格 − 購入価格 − 手数料等 ＋ 特典・CB −（月額料金 × 保有月数）</div>
-<div class="actions"><button class="primary" type="submit">保存</button><button type="button" id="clearForm">入力をクリア</button></div></form></section>
-<section class="panel"><h2>契約一覧</h2><div class="search"><input id="search" type="search" placeholder="電話番号・名前・予約番号・キャリア・端末・プランで検索"><select id="filter"><option value="">すべてのステータス</option><option>契約中</option><option>解約可能</option><option>解約済</option><option>キャンセル</option></select></div><div class="notice">乗り換え元の契約は履歴にまとめられ、通常一覧には現在の契約のみ表示されます。</div><div class="rule"></div><div id="cards" class="cards"></div></section>
-<section class="panel hidden" id="historyPanel"><div class="head"><h2>契約履歴</h2><button id="closeHistory" class="small">閉じる</button></div><div id="historyContent"></div></section>
-<section class="panel"><h2>データ管理</h2><div class="actions"><button id="namesBtn">名前の管理</button><button id="exportBottom">CSV出力</button><button id="importBottom">CSV取込</button></div><div id="namesPanel" class="hidden"><div class="rule"></div><h3>名前の管理</h3><div id="namesMsg" class="msg"></div><div id="namesList"></div><div class="actions"><button id="closeNames">閉じる</button></div></div></section><div id="globalMsg" class="msg" role="status"></div>
-</main><footer>MNP管理 PWA。CSVは定期的に別の場所へ保存してください。</footer>
+:root{--bg:#f1f3f6;--card:#fff;--navy:#14284b;--tx:#1f2937;--mu:#6b7280;--bd:#d9dee6;--ac:#1e4fa3;--pos:#0a7d3c;--neg:#c0262d;--warn:#d97706;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10141b;--card:#1a212c;--navy:#9db8ee;--tx:#e5e9f0;--mu:#9aa4b2;--bd:#334155;--ac:#6c9bf0;--pos:#4ade80;--neg:#f87171;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10141b;--card:#1a212c;--navy:#9db8ee;--tx:#e5e9f0;--mu:#9aa4b2;--bd:#334155;--ac:#6c9bf0;--pos:#4ade80;--neg:#f87171;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:15px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--bd);padding:10px 14px;z-index:5;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:18px;margin:0;color:var(--navy)}
+main{max-width:980px;margin:0 auto;padding:12px}
+.dash{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+@media(min-width:700px){.dash{grid-template-columns:repeat(4,1fr)}}
+.box,.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.box b{display:block;font-size:20px;color:var(--navy);margin-top:2px}
+.box span{font-size:12px;color:var(--mu)}
+.pos{color:var(--pos)!important}.neg{color:var(--neg)!important}
+button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button.p{background:var(--ac);border-color:var(--ac);color:#fff}button.d{color:var(--neg)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+input,select,textarea{font:inherit;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+label{display:block;font-size:12px;color:var(--mu)}
+input,select{height:44px}
+select{-webkit-appearance:none;appearance:none;padding-right:34px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='2'/></svg>");background-repeat:no-repeat;background-position:right 12px center}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
+.grid>div{min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.full{grid-column:1/-1}
+#form{display:none;margin-bottom:12px}#form h2{margin:0 0 10px;font-size:16px;color:var(--navy)}
+.list{display:grid;gap:10px;align-items:start}@media(min-width:700px){.list{grid-template-columns:1fr 1fr}}
+.card h3{margin:0;font-size:16px;color:var(--navy);display:flex;justify-content:space-between;gap:8px}
+.tag{font-size:12px;border:1px solid var(--bd);border-radius:20px;padding:2px 8px;color:var(--mu);white-space:nowrap}
+dl{display:grid;grid-template-columns:9.5em 1fr;gap:3px 10px;margin:8px 0;font-size:13px}dt{color:var(--mu)}dd{margin:0;overflow-wrap:anywhere}
+.pl{font-size:20px;font-weight:700;margin:4px 0}
+.note{font-size:12px;color:var(--mu);margin:8px 0}
+body.hist #dash,body.hist #list,body.hist #sbar,body.hist #bk,body.hist #stp,body.hist #prp,body.hist #simp{display:none}
+#sw label{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:var(--tx)}#sw input{width:22px;height:22px;min-height:0;padding:0;flex:none}
+.pk{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--bd)}.pk label{display:flex;flex:1;align-items:center;gap:10px;min-width:0;font-size:14px;color:var(--tx)}.pk input{width:22px;height:22px;min-height:0;padding:0;flex:none}.pk button{width:40px;min-height:40px;padding:0;flex:none}
+.card.soon{box-shadow:0 0 0 2px var(--warn)}.card.rel{border-color:var(--pos);background:linear-gradient(0deg,rgba(10,125,60,.08),rgba(10,125,60,.08)),var(--card)}.gn{background:rgba(10,125,60,.14);color:var(--pos);border-color:var(--pos);font-weight:700}.wn{color:var(--warn);border-color:var(--warn);font-weight:700}.ov{color:var(--neg);border-color:var(--neg)}
+#ph{display:none}
+.card.main{border-left:6px solid var(--ac)}.mk{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
+@media print{header,#warn,.bar,#form,#nmp,main>.note,.act{display:none!important}#ph{display:block;font-weight:700;margin-bottom:8px}.dt{display:block!important}body{background:#fff!important;color:#000!important}.card,.box{background:#fff!important;color:#000!important;break-inside:avoid}.list{grid-template-columns:1fr 1fr}:root{padding:0}}
+.act{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:8px}.act button{padding:0 2px;font-size:14px;white-space:nowrap}
+.grid>div{display:flex;flex-direction:column;justify-content:flex-end}
+#sbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}#sbar #q{grid-column:1/-1}
+#tools{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}#tools button{width:100%;padding:0 8px}
+@media(min-width:700px){#sbar{grid-template-columns:2fr repeat(4,1fr)}#sbar #q{grid-column:auto}#tools{grid-template-columns:repeat(4,1fr)}}
+.card .dt{border-top:1px solid var(--bd);margin-top:6px;padding-top:6px}
+.hl{display:flex;align-items:center;gap:8px;min-width:0}#sync{cursor:default}#warn{border:2px solid var(--warn);margin-bottom:12px}#warn p{margin:0 0 8px}#warn .bar{margin:0}
+#simp h2{margin:0 0 4px;font-size:16px;color:var(--navy)}
+.sims{display:grid;gap:10px;margin-top:8px}@media(min-width:700px){.sims{grid-template-columns:1fr 1fr}}
+.sim{border:1px solid var(--bd);border-radius:12px;padding:10px;background:var(--bg)}.sim.best{border-color:var(--pos);box-shadow:0 0 0 1px var(--pos)}
+.sim .grid{gap:8px}.sim input,.sim select{background:var(--card)}
+.sres{margin-top:8px;padding-top:8px;border-top:1px solid var(--bd)}.sres dl{grid-template-columns:auto 1fr;margin:4px 0}.sres dd{text-align:right}
+.sbtn{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}
+</style></head><body>
+<header><div class="hl"><h1>MNP管理</h1><span id="sync" class="tag">この端末のみ</span></div><button id="newBtn" class="p">＋ 新規登録</button></header>
+<main>
+<div id="warn" class="card" role="alert" style="display:none"></div>
+<div id="bk" class="card" style="display:none;margin-bottom:12px"></div><div id="stp" class="card" style="display:none;margin-bottom:12px"></div><div id="prp" class="card" style="display:none;margin-bottom:12px"></div><div id="simp" class="card" style="display:none;margin-bottom:12px"></div><div id="ph"></div><div class="dash" id="dash"></div>
+<form id="form" class="card" onsubmit="return false"><h2 id="ft">新規登録</h2><p id="sw" class="note" style="display:none"></p><div class="grid" id="fg"></div>
+<p id="fe" class="note neg"></p><div class="bar" style="margin:12px 0 0"><button class="p" id="save" type="button">保存</button><button id="cancel" type="button">キャンセル</button></div></form>
+<div class="bar" id="sbar"><input id="q" placeholder="電話番号・契約者・予約番号などで検索" style="flex:2 1 220px"><select id="sf" style="flex:1 1 120px"></select><select id="so" style="flex:1 1 120px"><option value="due">期日が近い順</option><option value="new">登録が新しい順</option></select><select id="ff" style="flex:1 1 120px"><option value="">すべて表示</option><option value="main">主回線のみ</option><option value="soon">期日が近いもの</option><option value="rel">解約可能日を過ぎたもの</option><option value="prog">返却プログラム利用中</option></select><select id="fo"><option value="">全契約者</option></select></div>
+<div id="hv" class="card" style="display:none;margin-bottom:12px"></div>
+<div class="list" id="list"></div>
+<p class="note"><span>※データはこの端末・ブラウザ内にのみ保存されます。定期的にCSVでバックアップしてください。</span>解約可能予定日と端末の返却期限は目安で、実際の条件は各キャリアにご確認ください。</p>
+<div class="bar" id="tools"><button id="simB">損益シミュレーター</button><button id="exp">CSV書き出し</button><button id="impB">CSV読み込み</button><button id="nmB">名前の管理</button><button id="prB">印刷（PDF）</button><button id="stB">集計</button><button id="icB">カレンダー(.ics)</button><input type="file" id="imp" accept=".csv,text/csv" style="display:none"></div>
+<div id="nmp" class="card" style="display:none;margin-bottom:12px"></div>
+<p class="note" id="msg"></p>
+</main>
 <script>
-'use strict';
-const DATA_KEY='mnp_manager_v1',NAMES_KEY='mnp_names_v1',OLD_KEY='mnpData';
-const CARRIERS=['docomo','au','SoftBank','楽天モバイル','ahamo','povo','LINEMO','UQ mobile','Y!mobile','IIJmio','mineo','日本通信SIM','その他'];
-const PLAN_MAP={'docomo':['ドコモ MAX','ドコモ mini'],'au':['au バリューリンクプラン','au マネ活プラン','使い放題MAX'],'SoftBank':['SoftBank メリハリ無制限+','SoftBank ペイトク'],'楽天モバイル':['楽天最強プラン'],'ahamo':['ahamo'],'povo':['povo2.0'],'LINEMO':['LINEMO ベストプラン','LINEMO ベストプランV'],'UQ mobile':['UQ mobile コミコミプラン','UQ mobile トクトクプラン'],'Y!mobile':['Y!mobile シンプル2 S','Y!mobile シンプル2 M','Y!mobile シンプル2 L'],'IIJmio':['IIJmio ギガプラン'],'mineo':['mineo マイピタ'],'日本通信SIM':['日本通信SIM 合理的プラン'],'その他':[]};
-const $=id=>document.getElementById(id);
-let data=[],names=[],deletePending=new Map();
-const headers=['ID','電話番号','MNP予約番号','契約者','利用者名','転出元キャリア','転入先キャリア','契約日','プラン','端末名','端末購入価格','端末売却価格','事務手数料等','月額料金','特典・CB','保有月数','ステータス','メモ','転出元(その他)','転入先(その他)','プラン(その他)','履歴','乗り換え元ID'];
-const keys=['id','phone','reservation','holder','user','from','to','date','plan','device','purchase','sale','fee','monthly','cb','months','status','memo','fromCustom','toCustom','planCustom','history','previousId'];
-const aliases={id:['id','ID'],phone:['phone','電話番号'],reservation:['reservation','mnpReservation','mnpNumber','MNP予約番号'],holder:['holder','契約者'],user:['user','利用者名'],from:['from','転出元キャリア','転出元'],to:['to','転入先キャリア','転入先'],date:['date','契約日'],plan:['plan','プラン'],device:['device','端末名'],purchase:['purchase','端末購入価格','端末購入価格（円）'],sale:['sale','端末売却価格','端末売却価格（円）'],fee:['fee','事務手数料等','手数料'],monthly:['monthly','月額料金'],cb:['cb','特典・CB','キャッシュバック'],months:['months','保有月数'],status:['status','ステータス'],memo:['memo','メモ'],fromCustom:['fromCustom','転出元(その他)'],toCustom:['toCustom','転入先(その他)'],planCustom:['planCustom','プラン(その他)'],history:['history','履歴'],previousId:['previousId','乗り換え元ID']};
-function uid(){return 'mnp_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8)}
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function number(v){let s=String(v??'').replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[，,]/g,'').replace(/\s/g,'');return s&&Number.isFinite(Number(s))?Number(s):0}
-function normalizeInput(el){el.value=String(el.value||'').replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[，,]/g,'').replace(/[^\d-]/g,'')}
-function money(n){return '¥'+Math.round(n||0).toLocaleString('ja-JP')}
-function signed(n){return (n>0?'＋':n<0?'−':'')+money(Math.abs(n))}
-function profit(c){return number(c.sale)-number(c.purchase)-number(c.fee)+number(c.cb)-number(c.monthly)*number(c.months)}
-function upkeep(c){return number(c.monthly)*number(c.months)}
-function statusFix(s){return s==='申込中'?'契約中':['契約中','解約可能','解約済','キャンセル'].includes(s)?s:'契約中'}
-function fmtPhone(s){let d=String(s||'').replace(/\D/g,'');return d.length===11&&d[0]==='0'?d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7):String(s||'')}
-function dateAdd(s,m){if(!s||String(m).trim()==='')return '';let d=new Date(String(s).replace(/\//g,'-')+'T12:00:00');if(Number.isNaN(+d))return '';let day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+Number(m));d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-function dateLabel(s){if(!s)return '—';let d=new Date(String(s).replace(/\//g,'-')+'T12:00:00');return Number.isNaN(+d)?String(s):`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`}
-function normalize(raw){let c={...raw};for(const [k,as] of Object.entries(aliases)){if(c[k]===undefined||c[k]===null||c[k]===''){for(const a of as){if(raw[a]!==undefined&&raw[a]!==null&&raw[a]!==''){c[k]=raw[a];break}}}if(c[k]===undefined||c[k]===null)c[k]=''}c.id=String(c.id||uid());c.phone=fmtPhone(c.phone);c.status=statusFix(String(c.status||'契約中'));c.history=String(c.history||'');c.previousId=String(c.previousId||'');return c}
-function carrier(c,k){return c[k]==='その他'&&c[k+'Custom']?c[k+'Custom']:(c[k]||'')}
-function planName(c){return c.plan==='その他（直接入力）'?(c.planCustom||''):c.plan||''}
-function persist(){localStorage.setItem(DATA_KEY,JSON.stringify(data));localStorage.setItem(NAMES_KEY,JSON.stringify(names))}
-function msg(el,t,cls='info'){el.textContent=t;el.className='msg show '+cls}
-function clearMsg(el){el.textContent='';el.className='msg'}
-function init(){try{let x=JSON.parse(localStorage.getItem(DATA_KEY)||'null');if(Array.isArray(x))data=x.map(normalize);else{let old=JSON.parse(localStorage.getItem(OLD_KEY)||'[]');data=Array.isArray(old)?old.map(normalize):[];if(data.length)localStorage.setItem(DATA_KEY,JSON.stringify(data))}}catch(e){data=[]}
-try{let n=JSON.parse(localStorage.getItem(NAMES_KEY)||'[]');names=Array.isArray(n)?n.map(String):[]}catch(e){names=[]}
-for(const c of data){if(c.holder)names.push(c.holder);if(c.user)names.push(c.user)}names=[...new Set(names)];persist()}
-function options(el,arr,val='',placeholder='選択してください'){el.replaceChildren();let p=document.createElement('option');p.value='';p.textContent=placeholder;el.append(p);for(const v of arr){let o=document.createElement('option');o.value=v;o.textContent=v;el.append(o)}if(val!==undefined)el.value=val}
-function nameSelect(k,val=''){let el=$(k),custom=$(k+'New'),opts=[...new Set([...names,...data.map(c=>c[k]).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,'ja'));options(el,opts);let o=document.createElement('option');o.value='__new__';o.textContent='＋新しい名前を入力';el.append(o);if(val&&opts.includes(val)){el.value=val;custom.classList.add('hidden');custom.value=''}else if(val){el.value='__new__';custom.value=val;custom.classList.remove('hidden')}else{el.value='';custom.value='';custom.classList.add('hidden')}}
-function carrierSelect(k,val='',customVal=''){options($(k),CARRIERS,val);$(k+'New').value=customVal||'';$(k+'New').classList.toggle('hidden',$(k).value!=='その他');if(val&&!CARRIERS.includes(val)){ $(k).value='その他';$(k+'New').value=customVal||val;$(k+'New').classList.remove('hidden')}}
-function planList(carrier,existing=''){let a=carrier?[...(PLAN_MAP[carrier]||[])]:[...new Set(Object.values(PLAN_MAP).flat())];if(carrier==='その他')a=[];if(existing&&!a.includes(existing))a.push(existing);return [...new Set(a),'その他（直接入力）']}
-function refreshPlans(val='',custom=''){let car=$('to').value;options($('plan'),planList(car,val));if(val&&planList(car,val).includes(val)){$('plan').value=val;$('planNew').value=custom||'';$('planNew').classList.add('hidden')}else if(val){$('plan').value='その他（直接入力）';$('planNew').value=custom||val;$('planNew').classList.remove('hidden')}else{$('planNew').value=custom||'';$('planNew').classList.toggle('hidden',$('plan').value!=='その他（直接入力）')}}
-function calc(){$('eligible').value=dateLabel(dateAdd($('date').value,$('months').value));if(!$('date').value||$('months').value.trim()==='')$('eligible').value=''}
-function scrollForm(){const go=()=>window.scrollTo({top:Math.max(0,window.scrollY+$('formPanel').getBoundingClientRect().top-88),behavior:'smooth'});go();setTimeout(go,200)}
-function reset(){ $('form').reset();$('editId').value='';$('prevId').value='';$('formTitle').textContent='契約を追加';$('months').value='6';nameSelect('holder');nameSelect('user');carrierSelect('from');carrierSelect('to');refreshPlans();$('rollMsg').classList.remove('show');clearMsg($('formMsg'));calc()}
-function load(c){reset();$('editId').value=c.id;$('formTitle').textContent='契約を編集';$('phone').value=c.phone;$('reservation').value=c.reservation;nameSelect('holder',c.holder);nameSelect('user',c.user);carrierSelect('from',CARRIERS.includes(c.from)?c.from:(c.from?'その他':''),c.fromCustom||(CARRIERS.includes(c.from)?'':c.from));carrierSelect('to',CARRIERS.includes(c.to)?c.to:(c.to?'その他':''),c.toCustom||(CARRIERS.includes(c.to)?'':c.to));$('date').value=c.date;$('device').value=c.device;refreshPlans(c.plan,c.planCustom);for(const k of ['purchase','sale','fee','monthly','cb','months','status','memo'])$(k).value=c[k]??'';calc();scrollForm()}
-function rollover(c){reset();$('phone').value=c.phone;nameSelect('holder',c.holder);nameSelect('user',c.user);carrierSelect('from',CARRIERS.includes(c.to)?c.to:'その他',CARRIERS.includes(c.to)?'':(c.toCustom||c.to));carrierSelect('to');refreshPlans();$('prevId').value=c.id;$('formTitle').textContent='乗り換え先の契約を追加';$('date').value='';$('reservation').value='';$('device').value='';for(const k of ['purchase','sale','fee','monthly','cb','memo'])$(k).value='';$('months').value='6';$('status').value='契約中';msg($('rollMsg'),`乗り換え元：${c.phone||'電話番号未登録'}。保存すると元の契約を「解約済」に変更し、履歴を記録します。`,'info');calc();scrollForm()}
-function formValue(){let v=id=>$(id).value,from=v('from'),to=v('to'),pl=v('plan');return {phone:fmtPhone(v('phone').trim()),reservation:v('reservation').trim(),holder:v('holder')==='__new__'?v('holderNew').trim():v('holder'),user:v('user')==='__new__'?v('userNew').trim():v('user'),from:from==='その他'?(v('fromNew').trim()||'その他'):from,to:to==='その他'?(v('toNew').trim()||'その他'):to,date:v('date'),plan:pl==='その他（直接入力）'?v('planNew').trim():pl,device:v('device').trim(),purchase:v('purchase').trim(),sale:v('sale').trim(),fee:v('fee').trim(),monthly:v('monthly').trim(),cb:v('cb').trim(),months:v('months').trim(),status:statusFix(v('status')),memo:v('memo').trim(),fromCustom:from==='その他'?v('fromNew').trim():'',toCustom:to==='その他'?v('toNew').trim():'',planCustom:pl==='その他（直接入力）'?v('planNew').trim():''}}
-function save(e){e.preventDefault();clearMsg($('formMsg'));let v=formValue(),id=$('editId').value,prev=$('prevId').value;if(!v.phone&&!v.holder&&!v.reservation){msg($('formMsg'),'電話番号・契約者・MNP予約番号のいずれかを入力してください。','error');return}
-for(const n of [v.holder,v.user])if(n&&!names.includes(n))names.push(n);
-if(id){let i=data.findIndex(c=>c.id===id);if(i<0){msg($('formMsg'),'編集対象が見つかりません。','error');return}data[i]={...data[i],...v,id}}
-else{let rec={...v,id:uid(),previousId:prev||'',history:''};if(prev){let old=data.find(c=>c.id===prev);if(old){let today=new Date().toLocaleDateString('ja-JP');old.status='解約済';old.history=[old.history,`${today} 乗り換えにより解約済に変更（新契約：${carrier(rec,'to')} ${planName(rec)}）`].filter(Boolean).join('\n');rec.history=`${today} 乗り換え元：${carrier(old,'to')} ${planName(old)}（契約日：${dateLabel(old.date)}、端末：${old.device||'未登録'}）`}}data.push(rec)}
-persist();render();reset();msg($('globalMsg'),id?'契約を更新しました。':'契約を保存しました。','ok');}
-function currentList(){return data.filter(c=>!data.some(n=>n.previousId===c.id))}
-function renderDash(){let list=currentList(),total=data.reduce((s,c)=>s+profit(c),0);$('count').textContent=list.length;$('totalProfit').textContent=signed(total);$('totalProfit').className=total>=0?'positive':'negative';$('active').textContent=list.filter(c=>c.status==='契約中').length;$('eligibleCount').textContent=list.filter(c=>['解約可能','解約済'].includes(c.status)).length}
-function detail(k,v,wide=false){return `<div class="detail${wide?' wide':''}"><small>${esc(k)}</small><div>${esc(v||'—')}</div></div>`}
-function matches(c,q){return !q||[c.phone,c.reservation,c.holder,c.user,carrier(c,'from'),carrier(c,'to'),c.fromCustom,c.toCustom,planName(c),c.device,c.memo,c.history].join(' ').toLowerCase().includes(q.toLowerCase())}
-function renderCards(){let q=$('search').value.trim();let list=currentList().filter(c=>(matches(c,q)||chain(c).some(old=>matches(old,q)))&&(!$('filter').value||c.status===$('filter').value)),host=$('cards');host.replaceChildren();if(!list.length){host.innerHTML='<div class="empty">該当する契約はありません。</div>';return}
-for(const c of list){let p=profit(c),card=document.createElement('article');card.className='contract';let canRoll=!['解約済','キャンセル'].includes(c.status),hasHist=!!c.previousId,del=deletePending.has(c.id);card.innerHTML=`<div class="top"><div class="phone">${esc(c.phone||'電話番号未登録')}</div><span class="status">${esc(c.status)}</span></div><div class="profit ${p>=0?'positive':'negative'}">${esc(signed(p))}</div><div class="details">
-${detail('契約者',c.holder)}${detail('利用者',c.user)}
-${detail('転出元 → 転入先',`${carrier(c,'from')||'—'} → ${carrier(c,'to')||'—'}`,true)}
-${detail('契約日',dateLabel(c.date))}${detail('MNP予約番号',c.reservation)}
-${detail('端末',c.device)}${detail('プラン',planName(c))}
-${detail('解約可能日（目安）',dateLabel(dateAdd(c.date,c.months)))}${detail('保有月数',c.months?c.months+'か月':'')}
-${detail('購入価格',money(number(c.purchase)))}${detail('売却価格',money(number(c.sale)))}
-${detail('特典・CB',money(number(c.cb)))}${detail('維持費',money(upkeep(c)))}
-${detail('手数料等',money(number(c.fee)))}${detail('月額料金',money(number(c.monthly)))}
-${detail('メモ',c.memo,true)}${c.history?detail('履歴',c.history,true):''}</div>
-<div class="cardactions"><button class="small" data-act="edit" data-id="${esc(c.id)}">編集</button>${canRoll?`<button class="small" data-act="roll" data-id="${esc(c.id)}">乗り換え</button>`:''}${hasHist?`<button class="small" data-act="history" data-id="${esc(c.id)}">履歴</button>`:''}<button class="small danger" data-act="delete" data-id="${esc(c.id)}">${del?'もう一度押すと削除':'削除'}</button></div>`;host.append(card)}}
-function renderNames(){let host=$('namesList');host.replaceChildren();if(!names.length){host.textContent='登録された名前はありません。';return}for(const n of names){let count=data.reduce((s,c)=>s+(c.holder===n?1:0)+(c.user===n?1:0),0),row=document.createElement('div');row.className='nameitem';row.innerHTML=`<div><input aria-label="名前" value="${esc(n)}" data-old="${esc(n)}"><small class="notice">使用数：${count}件</small></div><div class="actions" style="margin:0"><button class="small" data-nameact="rename" data-name="${esc(n)}">変更</button><button class="small danger" data-nameact="delete" data-name="${esc(n)}">削除</button></div>`;host.append(row)}}
-function render(){renderDash();renderCards();renderNames()}
-function deleteItem(id){if(!deletePending.has(id)){let t=setTimeout(()=>{deletePending.delete(id);renderCards()},4000);deletePending.set(id,t);renderCards();return}clearTimeout(deletePending.get(id));deletePending.delete(id);let doomed=new Set([id]),again=true;while(again){again=false;for(const c of data)if(c.previousId&&doomed.has(c.previousId)&&!doomed.has(c.id)){doomed.add(c.id);again=true}}let removed=data.filter(c=>doomed.has(c.id)),parentIds=removed.map(c=>c.previousId).filter(Boolean);data=data.filter(c=>!doomed.has(c.id));for(const pid of parentIds){let p=data.find(c=>c.id===pid);if(p&&!data.some(c=>c.previousId===p.id)){p.history=p.history.split('\n').filter(x=>!x.includes('乗り換えにより解約済に変更')).join('\n');if(p.status==='解約済')p.status='契約中'}}persist();render();msg($('globalMsg'),'契約を削除しました。','ok')}
-function chain(c){let a=[c],seen=new Set([c.id]),cur=c;while(cur.previousId){let p=data.find(x=>x.id===cur.previousId);if(!p||seen.has(p.id))break;a.unshift(p);seen.add(p.id);cur=p}return a}
-function historyView(c){let a=chain(c),total=a.reduce((s,x)=>s+profit(x),0);$('historyContent').innerHTML=`<div class="historyitem"><strong>電話番号：</strong>${esc(c.phone||'未登録')}<br><strong>履歴全体の利益：</strong><span class="${total>=0?'positive':'negative'}">${esc(signed(total))}</span></div>`+a.map((x,i)=>`<div class="historyitem"><h3>${i+1}. ${esc(carrier(x,'from')||'—')} → ${esc(carrier(x,'to')||'—')}</h3><div class="details">
-${detail('ステータス',x.status)}${detail('利益',signed(profit(x)))}
-${detail('契約日',dateLabel(x.date))}${detail('プラン',planName(x))}
-${detail('端末',x.device)}${detail('MNP予約番号',x.reservation)}
-${detail('保有月数',x.months?x.months+'か月':'')}${detail('解約可能日（目安）',dateLabel(dateAdd(x.date,x.months)))}
-${detail('購入価格',money(number(x.purchase)))}${detail('売却価格',money(number(x.sale)))}
-${detail('CB',money(number(x.cb)))}${detail('維持費',money(upkeep(x)))}
-${detail('メモ',x.memo,true)}${detail('履歴',x.history,true)}</div></div>`).join('');$('historyPanel').classList.remove('hidden');$('historyPanel').scrollIntoView({behavior:'smooth',block:'start'})}
-function csvCell(v){let s=String(v??'');return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
-function exportCSV(){let rows=[headers,...data.map(c=>keys.map(k=>k==='status'?statusFix(c[k]):c[k]??''))],csv='\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mnp_manager_'+new Date().toISOString().slice(0,10)+'.csv';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);msg($('globalMsg'),'CSVを出力しました。','ok')}
-function parseCSV(t){t=t.replace(/^\ufeff/,'');let rows=[],row=[],cell='',q=false;for(let i=0;i<t.length;i++){let ch=t[i];if(q){if(ch==='"'&&t[i+1]==='"'){cell+='"';i++}else if(ch==='"')q=false;else cell+=ch}else if(ch==='"')q=true;else if(ch===','){row.push(cell);cell=''}else if(ch==='\n'){row.push(cell);rows.push(row);row=[];cell=''}else if(ch!=='\r')cell+=ch}row.push(cell);if(row.some(x=>x!==''))rows.push(row);return rows}
-function importFile(file){let r=new FileReader();r.onload=()=>{try{let rows=parseCSV(String(r.result||''));if(rows.length<2){msg($('globalMsg'),'CSVにデータがありません。','error');return}let h=rows[0].map(x=>x.trim()),existing=new Set(data.map(c=>c.id)),added=0,dups=0;for(let row of rows.slice(1)){if(!row.some(x=>x!==''))continue;let raw={};h.forEach((head,i)=>{let idx=headers.indexOf(head);let key=idx>=0?keys[idx]:head;if(aliases[key])raw[key]=row[i]??''});let c=normalize(raw);if(existing.has(c.id)){dups++;continue}if(!c.id)c.id=uid();data.push(c);existing.add(c.id);for(const n of [c.holder,c.user])if(n&&!names.includes(n))names.push(n);added++}persist();render();msg($('globalMsg'),`${added}件追加（重複${dups}件）`,'ok')}catch(e){msg($('globalMsg'),'CSVの読み込みに失敗しました。形式を確認してください。','error')}finally{$('csvFile').value=''}};r.onerror=()=>msg($('globalMsg'),'CSVを読み込めませんでした。','error');r.readAsText(file,'utf-8')}
-function importClick(){$('csvFile').click()}
-$('form').addEventListener('submit',save);$('clearForm').addEventListener('click',reset);
-for(const id of ['date','months'])$(id).addEventListener('input',calc);
-for(const id of ['purchase','sale','fee','monthly','cb','months'])for(const ev of ['input','change','keyup','blur'])$(id).addEventListener(ev,()=>{normalizeInput($(id));calc()});
-$('phone').addEventListener('blur',()=>{$('phone').value=fmtPhone($('phone').value)});
-for(const k of ['holder','user'])$(k).addEventListener('change',()=>{$(k+'New').classList.toggle('hidden',$(k).value!=='__new__');if($(k).value==='__new__')$(k+'New').focus()});
-for(const k of ['from','to'])$(k).addEventListener('change',()=>{$(k+'New').classList.toggle('hidden',$(k).value!=='その他');if(k==='to')refreshPlans()});
-$('plan').addEventListener('change',()=>{$('planNew').classList.toggle('hidden',$('plan').value!=='その他（直接入力）');if($('plan').value==='その他（直接入力）')$('planNew').focus()});
-$('search').addEventListener('input',renderCards);$('filter').addEventListener('change',renderCards);
-$('cards').addEventListener('click',e=>{let b=e.target.closest('button[data-act]');if(!b)return;let c=data.find(x=>x.id===b.dataset.id);if(!c)return;if(b.dataset.act==='edit')load(c);if(b.dataset.act==='roll')rollover(c);if(b.dataset.act==='history')historyView(c);if(b.dataset.act==='delete')deleteItem(c.id)});
-$('closeHistory').addEventListener('click',()=>$('historyPanel').classList.add('hidden'));
-for(const id of ['exportTop','exportBottom'])$(id).addEventListener('click',exportCSV);for(const id of ['importTop','importBottom'])$(id).addEventListener('click',importClick);$('csvFile').addEventListener('change',e=>{if(e.target.files?.[0])importFile(e.target.files[0])});
-$('namesBtn').addEventListener('click',()=>$('namesPanel').classList.toggle('hidden'));$('closeNames').addEventListener('click',()=>$('namesPanel').classList.add('hidden'));
-$('namesList').addEventListener('click',e=>{let b=e.target.closest('button[data-nameact]');if(!b)return;let old=b.dataset.name;if(b.dataset.nameact==='delete'){if(data.some(c=>c.holder===old||c.user===old)){msg($('namesMsg'),'契約で使用中の名前は削除できません。','error');return}names=names.filter(n=>n!==old);persist();render();msg($('namesMsg'),'名前を削除しました。','ok')}else{let input=b.closest('.nameitem').querySelector('input'),v=input.value.trim();if(!v){msg($('namesMsg'),'新しい名前を入力してください。','error');return}data.forEach(c=>{if(c.holder===old)c.holder=v;if(c.user===old)c.user=v});names=[...new Set(names.map(n=>n===old?v:n))];persist();render();msg($('namesMsg'),'名前を変更しました。','ok')}});
-init();reset();render();
-if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+const CARRIERS=["docomo","au","SoftBank","楽天モバイル","ahamo","povo","LINEMO","UQ mobile","Y!mobile","IIJmio","mineo","日本通信SIM","その他"];
+// キャリアごとのプラン（追加・変更はここを編集。「その他（直接入力）」は自動で末尾に追加）
+const PLAN_MAP={"docomo":["ドコモ MAX","ドコモ mini"],"au":["au バリューリンクプラン","au マネ活プラン","使い放題MAX"],"SoftBank":["SoftBank メリハリ無制限+","SoftBank ペイトク"],"楽天モバイル":["楽天最強プラン"],"ahamo":["ahamo"],"povo":["povo2.0"],"LINEMO":["LINEMO ベストプラン","LINEMO ベストプランV"],"UQ mobile":["UQ mobile コミコミプラン","UQ mobile トクトクプラン"],"Y!mobile":["Y!mobile シンプル2 S","Y!mobile シンプル2 M","Y!mobile シンプル2 L"],"IIJmio":["IIJmio ギガプラン"],"mineo":["mineo マイピタ"],"日本通信SIM":["日本通信SIM 合理的プラン"]};
+const PLAN_ETC="その他（直接入力）";
+const PLANS=[...new Set(Object.values(PLAN_MAP).flat()),PLAN_ETC];
+// 返却プログラム名（転入先キャリアごと。未登録のキャリアは「返却プログラム」と表示。ここを編集して追加・変更）
+const RETURN_MAP={"docomo":"いつでもカエドキプログラム","ahamo":"いつでもカエドキプログラム","au":"スマホトクするプログラム+","UQ mobile":"スマホトクするプログラム","SoftBank":"新トクするサポート+","Y!mobile":"新トクするサポート(A)","楽天モバイル":"買い替え超トクプログラム"};
+// 返却プログラムの仕組み（2026年10月時点に調査。条件は変更されるため、ここを編集して更新）
+// n=分割回数（分割払い回数が空欄のとき自動入力）、when=返却と免除の条件、fee=費用
+const PROGRAM_INFO={
+"いつでもカエドキプログラム":{n:24,pay:23,feeAmt:22000,when:"23か月目までに返却で、24回目（残価）が免除",fee:"プログラム利用料 最大22,000円（2026/3/5以降の個人名義加入。「ドコモで買替えおトク割」で免除あり）"},
+"スマホトクするプログラム+":{n:24,pay:23,feeAmt:22000,when:"13〜25か月目に返却で最終回分が免除",fee:"特典利用料 最大22,000円（auで買い替えると同額割引）"},
+"スマホトクするプログラム":{n:24,pay:23,feeAmt:0,when:"13〜25か月目に返却で最終回分が免除",fee:"プログラム料 無料"},
+"新トクするサポート+":{n:48,pay:24,feeAmt:22000,when:"特典A：13〜24か月目で最大36回分免除／特典B：25か月目以降で最大24回分免除",fee:"特典利用料 最大22,000円（特典Aは早期利用料も必要）"},
+"新トクするサポート(A)":{n:48,pay:24,feeAmt:0,when:"25か月目以降に返却で最大24回分が免除",fee:"利用料なし"},
+"買い替え超トクプログラム":{n:48,pay:24,feeAmt:3300,when:"25〜47か月目に返却で残りが免除（楽天カード48回払い）",fee:"返却時の事務手数料 3,300円"}};
+const STATUS=["契約中","解約可能","解約済","キャンセル"];
+const KEY="mnp_manager_v1",NAMEK="mnp_names_v1",OLDK="mnpData",OLDDONE="mnpData_checked";
+// [key,label,type,full]
+const F=[["phone","電話番号","tel"],["line","回線区分","line"],["mnp","MNP予約番号","text"],["mnpExp","MNP予約番号の有効期限","date"],["owner","契約者","nm"],["user","利用者名","nm"],
+["from","転出元キャリア","car"],["to","転入先キャリア","car"],["date","契約日","date"],["plan","プラン","plan"],
+["device","端末名","text"],["devFrom","端末の取得先キャリア","car"],["acq","端末入手方法","acq"],["retd","端末の返却状況","retd"],["pfee","プログラム利用料","pfee"],["pfeeAmt","プログラム利用料の金額（円）","num"],["inst","分割払い回数（回）","num"],["instAmt","分割の月々支払額（円）","num"],["buy","端末購入価格","num"],["sell","端末売却価格","num"],["fee","事務手数料等","num"],
+["monthly","月額料金","num"],["cb","特典・CB","num"],["months","保有月数","num"],["cbDate","CBの受取予定日","date"],["cbDone","CBの受取状況","cbd"],["endDate","実際の解約日","date"],["endCost","解約時の費用（円）","num"],["status","ステータス","sta"],["memo","メモ","area"]];
+const EXTRA=["fromOther","toOther","planOther","devFromOther"];
+const HX=["history","prevId"];
+const NUM=["buy","sell","fee","monthly","cb","months","inst","instAmt","pfeeAmt","endCost"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const yen=n=>(n<0?"-":n>0?"+":"")+"¥"+Math.abs(n).toLocaleString("ja-JP");
+let data=[],editId=null,pend=null,delArm=null;const opened=new Set();
+// ===== 読み込み・保存 =====
+// 読み込みに失敗したとき（loadErr が空でないとき）は、絶対に保存しない。
+let loadErr="",brokenRaw="";
+function keepRaw(key,raw){ // 変換や作り直しの前に、元の内容を別のキーへ控える。控えられたときだけ true
+ try{let k=key+"_before_update";const had=localStorage.getItem(k);if(had===raw)return true;if(had!==null)k+="_"+Date.now();
+  localStorage.setItem(k,raw);return localStorage.getItem(k)===raw}catch(e){return false}}
+const isRows=a=>Array.isArray(a)&&a.every(r=>r&&typeof r==="object"&&!Array.isArray(r));
+function load(){loadErr="";let raw=null;
+ try{raw=localStorage.getItem(KEY)}catch(e){loadErr="storage";data=[];return}
+ if(raw===null){loadFirstVersion();return}
+ try{const a=JSON.parse(raw);if(!isRows(a))throw new Error("format");data=a.map(norm);
+  if(a.some(r=>isOldRow(r)||!r.id)){if(keepRaw(KEY,raw))persist();else loadErr="backup"}
+  if(!firstMissing().length)firstDone()}
+ catch(e){loadErr="broken";brokenRaw=raw;data=[]}}
+// 最初の版（保存キー mnpData）。元のキーは消さずに残す
+function firstRows(){try{if(localStorage.getItem(OLDDONE))return[];const a=JSON.parse(localStorage.getItem(OLDK)||"[]");return isRows(a)?a.map((r,i)=>norm({...r,id:r.id||"old"+i})):[]}catch(e){return[]}}
+function firstDone(){try{localStorage.setItem(OLDDONE,"1")}catch(e){}}
+function loadFirstVersion(){data=firstRows();if(data.length&&persist()){firstDone();$("#msg").textContent="以前の版のデータ "+data.length+"件を引き継ぎました。"}}
+const firstMissing=()=>{const ids=new Set(data.map(r=>r.id));return firstRows().filter(r=>!ids.has(r.id))};
+function persist(){if(loadErr){showWarn();return false}
+ try{localStorage.setItem(KEY,JSON.stringify(data));return true}
+ catch(e){showWarn("保存に失敗しました。いまの変更は、画面を閉じると消えます。「CSV書き出し」で控えを取ってください。");return false}}
+function setList(key,a){ // 名前一覧・試算の保存。元の内容が読めないときは控えてから書く
+ try{const raw=localStorage.getItem(key);if(raw!==null){let ok=false;try{ok=Array.isArray(JSON.parse(raw))}catch(e){}if(!ok&&!keepRaw(key,raw))return}
+  localStorage.setItem(key,JSON.stringify(a))}catch(e){}}
+function locked(){if(!loadErr)return false;showWarn();$("#warn").scrollIntoView({block:"center"});return true}
+function showWarn(extra){const w=$("#warn");let t="",b="";
+ if(loadErr==="broken"){t="保存データを読み取れませんでした。元のデータは消さずに残しています。上書きを防ぐため、登録・変更・CSV読み込みを止めています。";
+  b='<button data-w="raw">元のデータをファイルに保存</button><button data-w="reload">もう一度読み込む</button><button data-w="new" class="d">空の状態から始める</button>'}
+ else if(loadErr==="storage"){t="このブラウザでは保存機能を使えません。登録・変更はできません。プライベートブラウズなどの設定をご確認ください。";b='<button data-w="reload">もう一度読み込む</button>'}
+ else if(loadErr==="backup"){t="以前の版のデータを新しい形式に変える前の控えを作れませんでした。元のデータを守るため、登録・変更を止めています。表示とCSV書き出しは使えます。";b='<button data-w="reload">もう一度読み込む</button>'}
+ else if(extra)t=extra;
+ else{const m=firstMissing().length;if(m){t="最初の版で登録したデータのうち、いまの一覧にないものが "+m+"件あります。復元しますか？（以前に自分で削除した契約が含まれることもあります）";b='<button data-w="old" class="p">'+m+'件を復元する</button><button data-w="skip">復元しない</button>'}}
+ w.innerHTML=t?"<p>"+esc(t)+"</p>"+(b?'<div class="bar">'+b+"</div>":""):"";w.style.display=t?"block":"none"}
+$("#warn").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const w=b.dataset.w;
+ if(w==="reload")location.reload();
+ if(w==="raw"){if(await saveFile(new Blob([brokenRaw],{type:"text/plain"}),"mnp-data-"+today()+".txt"))$("#msg").textContent="元のデータをファイルに書き出しました。"}
+ if(w==="new"){if(!b.dataset.arm){b.dataset.arm="1";b.textContent="もう一度押すと空の状態で開始";setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent="空の状態から始める"}},4000);return}
+  if(!keepRaw(KEY,brokenRaw)){b.textContent="控えを作れないため中止しました";return}
+  loadErr="";data=[];persist();showWarn();render();$("#msg").textContent="空の状態で開始しました。CSVがあれば「CSV読み込み」で戻せます。"}
+ if(w==="old"){const m=firstMissing();data.push(...m);if(persist()){firstDone();showWarn();render();$("#msg").textContent=m.length+"件を復元しました。"}}
+ if(w==="skip"){firstDone();showWarn()}};
+// ===== 以前の版の項目名からの変換 =====
+const OLD_NAMES={lineType:"line",reservation:"mnp",mnpReservation:"mnp",mnpNumber:"mnp",reservationExpiry:"mnpExp",holder:"owner",deviceMethod:"acq",programFee:"pfee",programFeeAmount:"pfeeAmt",installments:"inst",installmentMonthly:"instAmt",purchase:"buy",sale:"sell",fromCustom:"fromOther",toCustom:"toOther",planCustom:"planOther",previousId:"prevId"};
+const isOldRow=r=>Object.keys(OLD_NAMES).some(k=>k in r);
+function isoDate(v){const m=/^(\d{4})[-\/年](\d{1,2})[-\/月](\d{1,2})日?$/.exec(z(v));if(!m)return v;const[y,mo,d]=m.slice(1).map(Number);
+ return mo>=1&&mo<=12&&d>=1&&d<=new Date(y,mo,0).getDate()?y+"-"+String(mo).padStart(2,"0")+"-"+String(d).padStart(2,"0"):v}
+function norm(raw){const old=isOldRow(raw),r={...raw},s=v=>v==null?"":String(v);
+ for(const[a,b]of Object.entries(OLD_NAMES))if(s(r[b])===""&&s(r[a])!=="")r[b]=r[a];
+ const o={id:s(r.id)||("i"+Date.now().toString(36)+Math.random().toString(36).slice(2,8))};
+ [...F.map(f=>f[0]),...EXTRA,...HX].forEach(k=>{o[k]=s(r[k])});
+ // 一覧にないキャリア名・プラン名は「その他」と直接入力欄に分ける（分けないと編集画面で空欄になる）
+ ["from","to","devFrom"].forEach(k=>{if(o[k]&&!CARRIERS.includes(o[k])){o[k+"Other"]=o[k];o[k]="その他"}});
+ if(o.plan&&!PLANS.includes(o.plan)&&(old||o.planOther===o.plan)){o.planOther=o.plan;o.plan=PLAN_ETC}
+ F.filter(f=>f[2]==="date").forEach(([k])=>{o[k]=isoDate(o[k])});
+ if(old)o.phone=fp(o.phone);
+ if(!STATUS.includes(o.status))o.status="契約中";return o}
+function z(s){return String(s==null?"":s).replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[，,\s]/g,"").replace(/[−－ー]/g,"-").replace(/[／.]/g,"/")}
+const n=v=>Number(z(v))||0;
+function addMonths(ds,m){ds=z(ds).replace(/[\/年月]/g,"-").replace(/日/g,"");m=z(m);if(!ds||m===""||isNaN(m))return"";const[y,mo,d]=ds.split("-").map(Number);if(!y||!mo||!d)return"";
+ const t=mo-1+Number(m),ny=y+Math.floor(t/12),nm=((t%12)+12)%12,last=new Date(ny,nm+1,0).getDate();
+ return ny+"-"+String(nm+1).padStart(2,"0")+"-"+String(Math.min(d,last)).padStart(2,"0")}
+const retDue=r=>r.acq&&r.acq!=="購入"?addMonths(r.date,24):"";
+const daysTo=s=>{if(!s)return null;const a=String(s).split("-").map(Number);if(!a[0])return null;const t=today().split("-").map(Number);return Math.round((Date.UTC(a[0],a[1]-1,a[2])-Date.UTC(t[0],t[1]-1,t[2]))/864e5)};
+const monthsSince=s=>{if(!s)return null;const a=String(s).split("-").map(Number),t=today().split("-").map(Number);if(!a[0])return null;let m=(t[0]-a[0])*12+(t[1]-a[1]);if(t[2]<a[2])m--;return Math.max(0,m)};
+const isEnd=r=>r.status==="解約済"||r.status==="キャンセル";
+function warnList(r){const w=[];const dc=(n(r.cb)>0&&r.status!=="キャンセル"&&r.cbDone!=="受取済")?daysTo(r.cbDate):null;if(dc!==null){if(dc<0)w.push({t:"CB受取が"+(-dc)+"日遅れ",o:1});else if(dc<=14)w.push({t:"CB受取まで"+dc+"日"})}if(isEnd(r))return w;
+ const dr=daysTo(addMonths(r.date,r.months));if(dr!==null&&dr>=0&&dr<=30)w.push({t:"解約可能まで"+dr+"日"});else if(dr!==null&&dr<0)w.push({t:"解約可能 "+(-dr)+"日経過",g:1});
+ const dt=daysTo(retDueA(r));if(dt!==null){if(dt<0)w.push({t:"返却期限超過"+(-dt)+"日",o:1});else if(dt<=30)w.push({t:"返却期限まで"+dt+"日"})}
+ const dm=daysTo(r.mnpExp);if(dm!==null&&dm>=0&&dm<=5)w.push({t:"MNP予約番号 あと"+dm+"日"});
+ return w}
+const warnHtml=r=>{const w=warnList(r);return w.length?'<div style="margin:2px 0">'+w.map(x=>'<span class="tag '+(x.g?'gn':'wn'+(x.o?' ov':''))+'">'+esc(x.t)+'</span>').join(" ")+'</div>':""};
+function fillFo(){const s=$("#fo"),cur=s.value,os=[...new Set(data.map(r=>r.owner).filter(Boolean))];s.innerHTML='<option value="">全契約者</option>'+os.map(x=>"<option>"+esc(x)+"</option>").join("");s.value=os.includes(cur)?cur:""}
+const flt=r=>{const v=$("#ff").value,ow=$("#fo").value;if(ow&&r.owner!==ow)return false;return !v||(v==="main"?r.line==="主回線":v==="soon"?warnList(r).some(x=>!x.g):v==="rel"?warnList(r).some(x=>x.g):v==="prog"?!!(r.acq&&r.acq!=="購入"):true)};
+function realCost(r){const pi=PROGRAM_INFO[r.acq];if(!pi)return"";let amt=n(r.instAmt),est=false;if(!amt&&pi.n===48&&n(r.buy)){amt=Math.floor(n(r.buy)/48);est=true}if(!amt)return"";
+ const base=amt*pi.pay,fee=r.pfee==="なし"?0:(r.pfeeAmt!==""&&r.pfeeAmt!=null?n(r.pfeeAmt):pi.feeAmt);
+ return"¥"+base.toLocaleString()+(fee?" ＋利用料¥"+fee.toLocaleString():"")+" ＝ ¥"+(base+fee).toLocaleString()+"（"+pi.pay+"回支払い後に返却した場合"+(est?"・月額は購入価格÷48で試算":"")+"）"}
+function calcPairs(r){const o=[];
+ if(r.date&&!isEnd(r)){const e=monthsSince(r.date);o.push(["経過月数",e+"ヶ月"]);if(n(r.months)){const rem=Math.max(0,n(r.months)-e);o.push(["解約可能まで",rem>0?"残り"+rem+"ヶ月":"解約可能期間に到達"])}}
+ if(n(r.inst)&&r.status!=="キャンセル"){const e=monthsSince(r.date)||0,paid=Math.min(n(r.inst),e),rest=n(r.inst)-paid;o.push(["分割の進捗（目安）",paid+"/"+n(r.inst)+"回 支払済・残り"+rest+"回"]);if(n(r.instAmt))o.push(["分割の残債（目安）","¥"+(rest*n(r.instAmt)).toLocaleString()])}
+ const rc=realCost(r);if(rc)o.push(["実質負担額（目安）",rc]);
+ if(retDue(r))o.push(["端末の返却状況",r.retd==="返却済"?"返却済":"未返却（期限 "+retDue(r)+"）"]);
+ if(n(r.cb)>0||r.cbDate)o.push(["CBの受取",(r.cbDone==="受取済"?"受取済":"未受取")+(r.cbDate?"（予定日 "+r.cbDate+"）":"")]);
+ if(r.endDate){const am=r.date?actualMonths(r):0;o.push(["実際の解約日",r.endDate+(r.date?"（実際の保有 "+am+"ヶ月）":"")])}
+ if(n(r.endCost))o.push(["解約時の費用","¥"+n(r.endCost).toLocaleString()]);
+ if(r.mnpExp)o.push(["MNP予約番号の期限",r.mnpExp]);
+ return o}
+const calcRows=r=>calcPairs(r).map(x=>"<dt>"+x[0]+"</dt><dd>"+esc(x[1])+"</dd>").join("");
+function pruneDl(sel){document.querySelectorAll(sel+" dd").forEach(d=>{if(!d.textContent.trim()){const t=d.previousElementSibling;if(t&&t.tagName==="DT")t.remove();d.remove()}})}
+const flowTxt=r=>{const f=[car(r,"from"),car(r,"to")].filter(Boolean).join(" → ");return[f,r.owner].filter(Boolean).join("　")};
+const retDueA=r=>r.retd==="返却済"?"":retDue(r);
+const dueKey=r=>{if(r.status==="解約済"||r.status==="キャンセル")return"";return[addMonths(r.date,r.months),retDueA(r)].filter(Boolean).sort()[0]||""};
+const dueTxt=r=>{if(r.status==="解約済"||r.status==="キャンセル")return"";const a=addMonths(r.date,r.months),b=retDue(r);return a?"解約可能 "+a:""};
+const devTxt=r=>[r.device?"端末 "+r.device+(r.devFrom?"（"+car(r,"devFrom")+"で取得）":""):"",r.retd==="返却済"&&retDue(r)?"端末は返却済":retDue(r)?"返却期限 "+retDue(r):""].filter(Boolean).join("　");
+function sortRows(a,mode){if((mode||$("#so").value)==="new")return a;const t=r=>dueKey(r)?0:(r.status==="解約済"||r.status==="キャンセル")?2:1;return a.slice().sort((x,y)=>{const u=t(x),v=t(y);if(u!==v)return u-v;if(u===0){const p=dueKey(x),q=dueKey(y);return p<q?-1:p>q?1:0}return 0})}
+const instTxt=r=>(n(r.inst)||n(r.instAmt))?n(r.inst)+"回 × ¥"+n(r.instAmt).toLocaleString()+"（総額 ¥"+(n(r.inst)*n(r.instAmt)).toLocaleString()+"）":"";
+const acqRows=r=>(r.devFrom?`<dt>端末の取得先</dt><dd>${esc(car(r,"devFrom"))}</dd>`:"")+(r.acq?`<dt>入手方法</dt><dd>${esc(r.acq)}</dd>`:"")+(retDue(r)?`<dt>端末返却期限</dt><dd>${esc(retDue(r))}</dd>`:"")+(r.pfee?`<dt>プログラム利用料</dt><dd>${esc(r.pfee)}${n(r.pfeeAmt)?esc("（¥"+n(r.pfeeAmt).toLocaleString()+"）"):""}</dd>`:"")+(instTxt(r)?`<dt>分割払い</dt><dd>${esc(instTxt(r))}</dd>`:"");
+const actualMonths=r=>{const a=String(r.date).split("-").map(Number),e=String(r.endDate).split("-").map(Number);if(!a[0]||!e[0])return 0;let m=(e[0]-a[0])*12+(e[1]-a[1]);if(e[2]>a[2])m++;return Math.max(0,m)};
+const maint=r=>n(r.monthly)*((r.endDate&&r.date)?actualMonths(r):n(r.months));
+const pl=r=>n(r.sell)-n(r.buy)-n(r.fee)+n(r.cb)-maint(r)-n(r.endCost);
+const fp=p=>{const d=String(p).replace(/\D/g,"");return d.length===11?d.replace(/(\d{3})(\d{4})(\d{4})/,"$1-$2-$3"):p};
+const car=(r,k)=>r[k]==="その他"?(r[k+"Other"]||"その他"):r[k];
+const plan=r=>r.plan==="その他（直接入力）"?(r.planOther||"その他"):r.plan;
+function buildForm(){
+ const opt=a=>'<option value="">選択</option>'+a.map(x=>`<option>${esc(x)}</option>`).join("");
+ $("#fg").innerHTML=F.map(([k,l,t])=>{let c;
+  if(t==="car")c=`<select id="f_${k}">${opt(CARRIERS)}</select><input id="f_${k}Other" placeholder="キャリア名" style="display:none;margin-top:6px">`;
+  else if(t==="plan")c=`<select id="f_${k}">${opt(PLANS)}</select><input id="f_${k}Other" placeholder="プラン名" style="display:none;margin-top:6px">`;
+  else if(t==="line")c=`<select id="f_${k}"><option value="">選択</option><option>主回線</option><option>副回線</option></select>`;
+  else if(t==="retd")c=`<select id="f_${k}"><option value="">選択</option><option>未返却</option><option>返却済</option></select>`;
+  else if(t==="cbd")c=`<select id="f_${k}"><option value="">選択</option><option>未受取</option><option>受取済</option></select>`;
+  else if(t==="pfee")c=`<select id="f_${k}"><option value="">選択</option><option>あり</option><option>なし</option></select>`;
+  else if(t==="acq")c=`<select id="f_${k}"></select><div id="acqinfo" class="note" style="margin:4px 0 0"></div>`;
+  else if(t==="nm")c=`<select id="f_${k}"></select><input id="f_${k}Other" placeholder="氏名" style="display:none;margin-top:6px">`;
+  else if(t==="sta")c=`<select id="f_${k}">${STATUS.map(x=>`<option>${x}</option>`).join("")}</select>`;
+  else if(t==="area")c=`<textarea id="f_${k}" rows="3"></textarea>`;
+  else if(t==="num")c=`<input id="f_${k}" type="text" inputmode="numeric" autocomplete="off">`;
+  else if(t==="tel")c=`<input id="f_${k}" type="tel" inputmode="numeric" placeholder="09012345678">`;
+  else if(t==="date")c=`<input id="f_${k}" type="date">`;
+  else c=`<input id="f_${k}" type="text">`;
+  return `<div class="${t==="area"||t==="acq"||t==="retd"||t==="sta"||k==="device"||k==="devFrom"?"full":""}"><label>${l}</label>${c}</div>`}).join("")+
+  `<div class="full"><label>解約可能予定日（自動計算・目安）</label><input id="f_rel" readonly></div><div class="full" id="retw" style="display:none"><label>端末の返却期限（契約日の2年後・目安）</label><input id="f_ret" readonly></div><div class="full" id="totw" style="display:none"><label>分割支払総額（回数×月々支払額・自動計算）</label><input id="f_tot" readonly></div>`;
+ ["from","to","plan","owner","user","devFrom"].forEach(k=>$("#f_"+k).onchange=toggleOther);$("#f_devFrom").addEventListener("change",()=>{delete $("#f_devFrom").dataset.auto});
+ $("#f_to").addEventListener("change",()=>{fillPlans();fillAcq();updAcq(true);autoDevFrom();toggleOther();calcRel()});
+ $("#f_acq").addEventListener("change",()=>{updAcq(true);calcRel()});$("#f_endDate").addEventListener("change",()=>{const s=$("#f_status");if($("#f_endDate").value&&(s.value==="契約中"||s.value==="解約可能"))s.value="解約済"});["inst","pfeeAmt"].forEach(k=>$("#f_"+k).addEventListener("input",()=>{delete $("#f_"+k).dataset.auto}));
+ ["date","months","inst","instAmt"].forEach(k=>["input","change","keyup","blur"].forEach(ev=>$("#f_"+k).addEventListener(ev,calcRel)));
+}
+function updAcq(auto){const v=$("#f_acq").value,i=PROGRAM_INFO[v],el=$("#f_inst");
+ $("#acqinfo").textContent=i?"【"+v+"】分割 "+i.n+"回｜返却："+i.when+"｜費用："+i.fee:"";
+ if(!auto)return;
+ if(i){[["inst",i.n],["pfeeAmt",i.feeAmt]].forEach(([k,v])=>{const e=$("#f_"+k);if(!e.value||e.dataset.auto==="1"){e.value=v;e.dataset.auto="1"}})}
+ else["inst","pfeeAmt"].forEach(k=>{const e=$("#f_"+k);if(e.dataset.auto==="1"){e.value="";delete e.dataset.auto}})}
+function fillAcq(keep){const c=$("#f_to").value,sel=$("#f_acq"),prog=RETURN_MAP[c]||"返却プログラム";
+ let cur=keep!==undefined?keep:sel.value;if(keep===undefined&&cur&&cur!=="購入")cur=prog;
+ let list=["購入",prog];if(keep&&!list.includes(keep))list=[...list,keep];
+ sel.innerHTML='<option value="">選択</option>'+list.map(x=>`<option>${esc(x)}</option>`).join("");sel.value=list.includes(cur)?cur:""}
+function fillPlans(keep){const c=$("#f_to").value,E="その他（直接入力）",sel=$("#f_plan");
+ const cur=keep!==undefined?keep:sel.value;
+ let list=c==="その他"?[E]:(c&&PLAN_MAP[c])?[...PLAN_MAP[c],E]:PLANS;
+ if(keep&&!list.includes(keep))list=[...list.slice(0,-1),keep,E];
+ sel.innerHTML='<option value="">選択</option>'+list.map(x=>`<option>${esc(x)}</option>`).join("");
+ sel.value=list.includes(cur)?cur:""}
+function getNames(){const s=stored();data.forEach(r=>[r.owner,r.user].forEach(x=>{if(x)s.push(x)}));return[...new Set(s)]}
+function fillNames(){const ns=getNames();["owner","user"].forEach(k=>{$("#f_"+k).innerHTML='<option value="">選択</option>'+ns.map(x=>`<option>${esc(x)}</option>`).join("")+'<option value="__new">＋新しい名前を入力</option>'})}
+function toggleOther(){["owner","user"].forEach(k=>{$("#f_"+k+"Other").style.display=$("#f_"+k).value==="__new"?"block":"none"});["from","to","plan","devFrom"].forEach(k=>{const v=$("#f_"+k).value;$("#f_"+k+"Other").style.display=(v==="その他"||v==="その他（直接入力）")?"block":"none"})}
+function calcRel(){$("#f_rel").value=addMonths($("#f_date").value,$("#f_months").value);const a=$("#f_acq").value,rt=!!a&&a!=="購入";$("#retw").style.display=rt?"block":"none";$("#f_retd").parentElement.style.display=rt?"":"none";$("#f_ret").value=rt?addMonths($("#f_date").value,24):"";const tt=n($("#f_inst").value)*n($("#f_instAmt").value);$("#totw").style.display=tt>0?"block":"none";$("#f_tot").value=tt>0?"¥"+tt.toLocaleString():""}
+function openForm(r){if(locked())return false;editId=r?r.id:null;pend=null;$("#sw").style.display="none";$("#fe").textContent="";$("#ft").textContent=r?"編集":"新規登録";
+ const v=r||{status:"契約中",months:"6"};fillNames();["owner","user"].forEach(k=>{$("#f_"+k+"Other").value=""});
+ [...F.map(f=>f[0]),...EXTRA].forEach(k=>{const e=$("#f_"+k);if(e)e.value=v[k]??""});
+ fillPlans(v.plan);fillAcq(v.acq||"");["inst","pfeeAmt"].forEach(k=>{delete $("#f_"+k).dataset.auto});updAcq(false);delete $("#f_devFrom").dataset.auto;toggleOther();calcRel();$("#form").style.display="block";goForm()}
+function closeForm(){$("#form").style.display="none";editId=null}
+function saveForm(){if(locked())return;const o={id:editId||undefined};
+ [...F.map(f=>f[0]),...EXTRA].forEach(k=>{const e=$("#f_"+k);o[k]=e?e.value.trim():""});
+ NUM.forEach(k=>{o[k]=z(o[k])});o.phone=fp(z(o.phone));["owner","user"].forEach(k=>{if(o[k]==="__new")o[k]=$("#f_"+k+"Other").value.trim()});
+ if(!o.phone&&!o.owner&&!o.mnp){$("#fe").textContent="電話番号・契約者・MNP予約番号のいずれかを入力してください。";return}
+ const r=norm(o);const ex=editId&&data.find(x=>x.id===editId);if(ex){r.history=ex.history;r.prevId=ex.prevId}
+ if(editId){data=data.map(x=>x.id===editId?r:x)}else{const old=pend&&data.find(x=>x.id===pend);if(old){const t=today();r.prevId=old.id;r.history=t+" 乗り換え元："+(car(old,"to")||"-")+" "+(plan(old)||"")+"（契約日 "+(old.date||"-")+"、端末 "+(old.device||"-")+"）";if(old.device&&r.device===old.device&&r.devFrom)r.history+="\n"+t+" 端末継続使用："+r.device+"（取得先："+car(r,"devFrom")+"）";old.status="解約済";old.history=(old.history?old.history+"\n":"")+t+" 乗り換えにより解約済に変更（新契約："+(car(r,"to")||"未定")+" "+(plan(r)||"")+"）"}data.unshift(r)}pend=null;
+ persist();setStored(getNames());closeForm();render()}
+function render(){bkCheck();fillFo();
+ const q=$("#q").value.trim().toLowerCase(),sf=$("#sf").value;
+ const arch=new Set(data.map(r=>r.prevId).filter(Boolean)),vis=data.filter(r=>!arch.has(r.id));
+ const rows=sortRows(vis).filter(r=>flt(r)&&(!sf||r.status===sf)&&(!q||chain(r.id).map(c=>[c.phone,c.owner,c.user,car(c,"from"),car(c,"to"),c.mnp,c.device,plan(c)].join(" ")).join(" ").toLowerCase().includes(q)));
+ const tot=data.reduce((s,r)=>s+pl(r),0);
+ $("#dash").innerHTML=[["登録件数",vis.length+"件",""],["合計損益（履歴含む）",yen(tot),tot>0?"pos":tot<0?"neg":""],["契約中",vis.filter(r=>r.status==="契約中").length+"件",""],["解約可能・解約済",vis.filter(r=>r.status==="解約可能"||r.status==="解約済").length+"件",""]].map(([l,v,c])=>`<div class="box"><span>${l}</span><b class="${c}">${v}</b></div>`).join("");
+ $("#list").innerHTML=rows.length?rows.map(r=>{const p=pl(r);const o=opened.has(r.id);return `<div class="card${r.line==="主回線"?" main":""}${warnList(r).some(x=>!x.g)?" soon":""}${warnList(r).some(x=>x.g)?" rel":""}" data-k="${esc(r.id)}"><div class="sm" style="cursor:pointer"><h3><span>${esc(r.phone||"（番号未入力）")} ${r.line==="主回線"?'<span class="tag mk">主回線</span>':r.line?'<span class="tag">'+esc(r.line)+'</span>':""}</span><span class="tag">${esc(r.status)} ${o?"▲":"▼"}</span></h3>
+ <div class="pl ${p>0?"pos":p<0?"neg":""}">${yen(p)}</div>${flowTxt(r)?`<div class="note" style="margin:0 0 2px">${esc(flowTxt(r))}</div>`:""}${devTxt(r)?`<div class="note" style="margin:0 0 2px">${esc(devTxt(r))}</div>`:""}${dueTxt(r)?`<div class="note" style="margin:0 0 2px">${esc(dueTxt(r))}</div>`:""}${warnHtml(r)}</div><div class="dt" style="display:${o?"block":"none"}">
+ <dl><dt>回線区分</dt><dd>${esc(r.line)}</dd><dt>契約者</dt><dd>${esc(r.owner)}</dd><dt>利用者名</dt><dd>${esc(r.user)}</dd>
+ <dt>転出→転入</dt><dd>${esc([car(r,"from"),car(r,"to")].filter(Boolean).join(" → "))}</dd><dt>契約日</dt><dd>${esc(r.date)}</dd>
+ <dt>MNP予約番号</dt><dd>${esc(r.mnp)}</dd><dt>端末名</dt><dd>${esc(r.device)}</dd>${acqRows(r)}${calcRows(r)}<dt>プラン</dt><dd>${esc(plan(r))}</dd>
+ <dt>解約可能予定日</dt><dd>${esc(addMonths(r.date,r.months))}</dd><dt>購入価格</dt><dd>¥${n(r.buy).toLocaleString()}</dd>
+ <dt>売却価格</dt><dd>¥${n(r.sell).toLocaleString()}</dd><dt>特典・CB</dt><dd>¥${n(r.cb).toLocaleString()}</dd>
+ <dt>維持費</dt><dd>¥${maint(r).toLocaleString()}</dd><dt>メモ</dt><dd>${esc(r.memo)}</dd>${r.history?`<dt>履歴</dt><dd style="white-space:pre-line">${esc(r.history)}</dd>`:""}</dl>
+ <div class="act"><button data-e="${esc(r.id)}">編集</button><button data-y="${esc(r.id)}">複製</button>${r.status==="解約済"||r.status==="キャンセル"?"":`<button data-t="${esc(r.id)}">乗り換え</button>`}${r.prevId&&data.some(x=>x.id===r.prevId)?`<button data-h="${esc(r.id)}">履歴</button>`:""}<button class="d" data-d="${esc(r.id)}">${delArm===r.id?"もう一度押すと削除":"削除"}</button></div></div></div>`}).join(""):'<div class="card">該当するデータがありません。</div>';pruneDl("#list")}
+$("#list").onclick=e=>{const sm=e.target.closest(".sm");if(sm){const id=sm.closest(".card").dataset.k;opened.has(id)?opened.delete(id):opened.add(id);render();return}const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.e)openForm(data.find(x=>x.id===b.dataset.e));
+ if(b.dataset.t)switchFrom(b.dataset.t);
+ if(b.dataset.y)dupFrom(b.dataset.y);
+ if(b.dataset.h)showHist(b.dataset.h);
+ if(b.dataset.d){if(locked())return;const id=b.dataset.d;if(delArm===id){delArm=null;data=data.filter(x=>x.id!==id);persist();render()}else{delArm=id;render();setTimeout(()=>{if(delArm===id){delArm=null;render()}},4000)}}};
+// ===== ファイル保存（iPhone・iPadは共有画面、そのほかはダウンロード）。保存したら true、キャンセルなら false =====
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+async function saveFile(blob,name){
+ if(IOS&&navigator.canShare){const f=new File([blob],name,{type:blob.type});
+  if(navigator.canShare({files:[f]}))try{await navigator.share({files:[f]});return true}catch(e){if(e&&e.name==="AbortError")return false}}
+ const a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return true}
+// CSV
+const COLS=["id",...F.map(f=>f[0]),...EXTRA,...HX];
+const HEAD=["ID",...F.map(f=>f[1]),"転出元(その他)","転入先(その他)","プラン(その他)","端末取得先(その他)","履歴","乗り換え元ID"];
+const cell=v=>{v=String(v??"");return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function parseCSV(t){const rows=[];let r=[],c="",q=false;t=t.replace(/^\uFEFF/,"");
+ for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch==='"')q=true;else if(ch===","){r.push(c);c=""}
+  else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;r.push(c);c="";rows.push(r);r=[]}else c+=ch}
+ if(c!==""||r.length){r.push(c);rows.push(r)}return rows.filter(x=>x.some(y=>y!==""))}
+$("#exp").onclick=async()=>{const msg=$("#msg");
+ if(!data.length){msg.textContent="書き出すデータがありません。";return}
+ const body=[HEAD,...data.map(r=>COLS.map(k=>r[k]))].map(a=>a.map(cell).join(",")).join("\r\n");
+ try{if(!await saveFile(new Blob(["\uFEFF"+body],{type:"text/csv"}),"mnp-backup-"+today()+".csv")){msg.textContent="保存をキャンセルしました。";return}
+  try{localStorage.setItem(BK,today())}catch(e){}bkCheck();msg.textContent="CSV（"+data.length+"件）を書き出しました。"}
+ catch(e){msg.textContent="書き出しに失敗しました。"}};
+$("#impB").onclick=()=>{if(!locked())$("#imp").click()};
+const HEAD_ALT={device:["端末"]}; // 最初の版のCSVだけ見出しが違う項目
+$("#imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+ rd.onload=()=>{try{const rows=parseCSV(rd.result),h=(rows.shift()||[]).map(x=>x.trim());
+   const idx={};COLS.forEach((k,i)=>{let j=h.indexOf(HEAD[i]);if(j<0)j=h.indexOf(k);(HEAD_ALT[k]||[]).forEach(x=>{if(j<0)j=h.indexOf(x)});idx[k]=j});
+   if(idx.phone<0&&idx.owner<0&&idx.mnp<0){$("#msg").textContent="このファイルには、MNP管理のCSVの見出し（電話番号・契約者など）が見つかりません。何も追加していません。";e.target.value="";return}
+   const inc=rows.map(r=>{const o={};COLS.forEach(k=>{o[k]=idx[k]>=0?(r[idx[k]]??""):""});if(!o.id)delete o.id;return norm(o)});
+   const ids=new Set(data.map(x=>x.id));let add=0;
+   inc.forEach(r=>{if(!ids.has(r.id)){data.push(r);ids.add(r.id);add++}});
+   const ok=persist();render();$("#msg").textContent=ok?add+"件を追加しました（重複 "+(inc.length-add)+"件）。":"読み込んだ内容を保存できませんでした。"}
+  catch(err){$("#msg").textContent="CSVの読み込みに失敗しました。"}e.target.value=""};
+ rd.readAsText(f,"utf-8")};
+function stored(){try{const a=JSON.parse(localStorage.getItem(NAMEK)||"[]");return Array.isArray(a)?a.map(String):[]}catch(e){return[]}}
+function setStored(a){setList(NAMEK,a)}
+const useCount=nm=>data.filter(r=>r.owner===nm||r.user===nm).length;
+function renderNm(){const ns=getNames();$("#nmp").innerHTML="<b>名前の管理</b>"+(ns.length?ns.map((x,i)=>`<div class="bar" style="margin:8px 0 0"><input data-i="${i}" value="${esc(x)}" style="flex:2 1 140px"><button data-s="${i}">変更</button><button class="d" data-x="${i}">削除</button><span class="note" style="flex:1 0 100%;margin:0">使用中 ${useCount(x)}件</span></div>`).join(""):'<p class="note">登録された名前はありません。</p>')+'<p class="note">名前を変更すると、その名前を使う契約すべてに反映されます。既存の名前に変更すると統合されます。使用中の名前は削除できません。</p>'}
+$("#nmB").onclick=()=>{const p=$("#nmp"),s=p.style.display!=="block";p.style.display=s?"block":"none";if(s)renderNm()};
+$("#nmp").onclick=e=>{const b=e.target.closest("button");if(!b||locked())return;const ns=getNames();
+ if(b.dataset.s!=null){const i=+b.dataset.s,old=ns[i],nw=$("#nmp input[data-i='"+i+"']").value.trim();
+  if(!nw||nw===old)return;
+  data.forEach(r=>{if(r.owner===old)r.owner=nw;if(r.user===old)r.user=nw});
+  setStored(stored().map(x=>x===old?nw:x));persist();renderNm();render();$("#msg").textContent="「"+old+"」を「"+nw+"」に変更しました。"}
+ if(b.dataset.x!=null){const old=ns[+b.dataset.x];
+  if(useCount(old)){$("#msg").textContent="「"+old+"」は契約で使用中のため削除できません。";return}
+  setStored(stored().filter(x=>x!==old));renderNm();$("#msg").textContent="「"+old+"」を削除しました。"}};
+let histId=null;
+function chain(id){const a=[];let c=data.find(x=>x.id===id),g=0;while(c&&g++<50){a.unshift(c);c=c.prevId?data.find(x=>x.id===c.prevId):null}return a}
+function showHist(id){const ch=chain(id).reverse(),tot=ch.reduce((s,r)=>s+pl(r),0),cl=v=>v>0?"pos":v<0?"neg":"";
+ $("#hv").innerHTML=`<h2 style="margin:0 0 4px;font-size:16px;color:var(--navy)">契約履歴（${ch.length}件・新しい順）</h2><div class="note" style="margin:0">${esc(ch[0].phone)}　通算損益 <b class="${cl(tot)}">${yen(tot)}</b></div>`+ch.map((r,i)=>{const p=pl(r);return `<div class="card" style="margin-top:8px"><h3><span>${i+1}. ${esc(car(r,"from"))} → ${esc(car(r,"to"))}</span><span class="tag">${esc(r.status)}</span></h3><div class="pl ${cl(p)}">${yen(p)}</div><dl><dt>契約日</dt><dd>${esc(r.date)}</dd><dt>プラン</dt><dd>${esc(plan(r))}</dd><dt>端末名</dt><dd>${esc(r.device)}</dd>${acqRows(r)}<dt>MNP予約番号</dt><dd>${esc(r.mnp)}</dd><dt>保有月数</dt><dd>${esc(r.months)}</dd><dt>解約可能予定日</dt><dd>${esc(addMonths(r.date,r.months))}</dd><dt>購入/売却</dt><dd>¥${n(r.buy).toLocaleString()} / ¥${n(r.sell).toLocaleString()}</dd><dt>特典・CB</dt><dd>¥${n(r.cb).toLocaleString()}</dd><dt>維持費</dt><dd>¥${maint(r).toLocaleString()}</dd><dt>メモ</dt><dd>${esc(r.memo)}</dd>${r.history?`<dt>履歴</dt><dd style="white-space:pre-line">${esc(r.history)}</dd>`:""}</dl></div>`}).join("")+`<div class="bar" style="margin:10px 0 0"><button data-p="1">印刷（PDF）</button><button data-c="1">閉じる</button></div>`;
+ pruneDl("#hv");histId=id;document.body.classList.add("hist");$("#hv").style.display="block";$("#hv").scrollIntoView({block:"start"})}
+$("#hv").onclick=e=>{if(e.target.closest("[data-p]")){doPrint();return}if(e.target.closest("[data-c]")){$("#hv").style.display="none";document.body.classList.remove("hist");const c=document.querySelector('[data-k="'+histId+'"]');if(c)c.scrollIntoView({block:"center"})}};
+function goForm(){const f=$("#form"),go=()=>f.scrollIntoView({behavior:"smooth",block:"start"});requestAnimationFrame(go);setTimeout(go,200)}
+function setPh(){$("#ph").textContent="MNP管理　印刷日："+today()+(document.body.classList.contains("hist")?"（回線の契約履歴）":"")}
+window.addEventListener("beforeprint",setPh);
+const detLines=r=>[["回線区分",r.line],["契約者",r.owner],["利用者名",r.user],["転出元→転入先",[car(r,"from"),car(r,"to")].filter(Boolean).join(" → ")],["契約日",r.date],["MNP予約番号",r.mnp],["端末名",r.device],["端末の取得先",r.devFrom?car(r,"devFrom"):""],["入手方法",r.acq],["プログラム利用料",r.pfee],["分割払い",instTxt(r)],["端末返却期限",retDue(r)],["プラン",plan(r)],["解約可能予定日",addMonths(r.date,r.months)],["購入/売却","¥"+n(r.buy).toLocaleString()+" / ¥"+n(r.sell).toLocaleString()],["特典・CB","¥"+n(r.cb).toLocaleString()],["維持費","¥"+maint(r).toLocaleString()],["メモ",r.memo],["履歴",r.history],...calcPairs(r)].filter(x=>x[1]).map(x=>x[0]+"："+x[1]);
+function renderPages(title,sub,blocks){const W=1240,H=1754,M=80,LH=42,FT='"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif',pages=[];let cx,y;
+ const np=()=>{const cv=document.createElement("canvas");cv.width=W;cv.height=H;cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,W,H);cx.fillStyle="#000";cx.textBaseline="top";pages.push(cv);y=M};
+ const wrap=(t,mx)=>{const o=[];let c="";for(const ch of t){if(cx.measureText(c+ch).width>mx){o.push(c);c=ch}else c+=ch}o.push(c);return o};
+ np();cx.font="bold 38px "+FT;cx.fillText(title,M,y);y+=LH+8;cx.font="26px "+FT;cx.fillText(sub,M,y);y+=LH+24;
+ blocks.forEach(b=>{cx.font="28px "+FT;const ls=[];b.lines.forEach(l=>wrap(l,W-2*M-24).forEach(x=>ls.push(x)));
+  if(y+(ls.length+2)*LH>H-M&&(ls.length+2)*LH<H-2*M)np();
+  cx.font="bold 32px "+FT;cx.fillStyle=b.color||"#14284b";cx.fillText(b.head,M,y);y+=LH+6;cx.fillStyle="#000";cx.font="28px "+FT;
+  ls.forEach(l=>{if(y+LH>H-M)np();cx.fillText(l,M+24,y);y+=LH});
+  y+=10;if(y+2>H-M)np();cx.fillStyle="#bbb";cx.fillRect(M,y,W-2*M,2);cx.fillStyle="#000";y+=22});
+ return pages}
+function makePdf(pages){const W=pages[0].width,H=pages[0].height,js=pages.map(c=>{const s=atob(c.toDataURL("image/jpeg",0.9).split(",")[1]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}),enc=new TextEncoder(),parts=[],offs=[];let len=0;
+ const push=b=>{const u=typeof b==="string"?enc.encode(b):b;parts.push(u);len+=u.length};
+ const obj=(id,fn)=>{offs[id]=len;push(id+" 0 obj\n");fn();push("\nendobj\n")};
+ push("%PDF-1.4\n");const N=js.length;
+ obj(1,()=>push("<< /Type /Catalog /Pages 2 0 R >>"));
+ obj(2,()=>push("<< /Type /Pages /Count "+N+" /Kids ["+js.map((_,i)=>(3+3*i)+" 0 R").join(" ")+"] >>"));
+ js.forEach((j,i)=>{const pg=3+3*i,ct=4+3*i,im=5+3*i,cs="q 595 0 0 842 0 0 cm /Im"+i+" Do Q";
+  obj(pg,()=>push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im"+i+" "+im+" 0 R >> >> /Contents "+ct+" 0 R >>"));
+  obj(ct,()=>push("<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream"));
+  obj(im,()=>{push("<< /Type /XObject /Subtype /Image /Width "+W+" /Height "+H+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+j.length+" >>\nstream\n");push(j);push("\nendstream")})});
+ const xr=len,T=3+3*N;push("xref\n0 "+T+"\n0000000000 65535 f \n");
+ for(let i=1;i<T;i++)push(String(offs[i]).padStart(10,"0")+" 00000 n \n");
+ push("trailer\n<< /Size "+T+" /Root 1 0 R >>\nstartxref\n"+xr+"\n%%EOF");
+ return new Blob(parts,{type:"application/pdf"})}
+async function doPrint(ids){const msg=$("#msg"),hist=document.body.classList.contains("hist");
+ try{let title,sub,blocks;const col=v=>v>0?"#0a7d3c":v<0?"#c0262d":"#14284b";
+  if(hist){const ch=chain(histId).reverse(),tot=ch.reduce((s,r)=>s+pl(r),0);title="MNP管理 契約履歴（"+(ch[0].phone||"")+"）";sub="印刷日："+today()+"　"+ch.length+"件（新しい順）　通算損益 "+yen(tot);
+   blocks=ch.map((r,i)=>({head:(i+1)+". "+[car(r,"from"),car(r,"to")].filter(Boolean).join(" → ")+"　"+r.status+"　"+yen(pl(r)),color:col(pl(r)),lines:detLines(r)}))}
+  else{const q=$("#q").value.trim().toLowerCase(),sf=$("#sf").value,arch=new Set(data.map(r=>r.prevId).filter(Boolean)),vs=data.filter(r=>!arch.has(r.id)),
+    rows=(ids?ids.map(i=>vs.find(r=>r.id===i)).filter(Boolean):sortRows(vs)),tot=data.reduce((s,r)=>s+pl(r),0);
+   title="MNP管理 契約一覧";sub="印刷日："+today()+"　選択"+rows.length+"件（指定順）　合計損益（履歴含む） "+yen(tot);
+   blocks=rows.map(r=>({head:(r.phone||"（番号未入力）")+"　"+(r.line?r.line+"　":"")+r.status+"　"+yen(pl(r)),color:col(pl(r)),lines:detLines(r)}))}
+  if(!blocks.length){msg.textContent="印刷するデータがありません。";return}
+  const ok=await saveFile(makePdf(renderPages(title,sub,blocks)),"mnp-"+(hist?"history":"list")+"-"+today()+".pdf");
+  msg.textContent=ok?"PDFを書き出しました。保存したPDFを開いて印刷してください。":"保存をキャンセルしました。"}
+ catch(e){msg.textContent="PDFの作成・保存に失敗しました。"}}
+function prRow(r,shown){return'<div class="pk" data-id="'+esc(r.id)+'"><label><input type="checkbox" value="'+esc(r.id)+'"'+(shown.has(r.id)?" checked":"")+'><span>'+esc(r.phone||"（番号未入力）")+(r.line?"　"+esc(r.line):"")+'<br><small>'+esc([r.owner,car(r,"to"),r.status].filter(Boolean).join("　"))+'</small></span></label><button data-up="1" aria-label="上へ">▲</button><button data-dn="1" aria-label="下へ">▼</button></div>'}
+function openPrint(){const ar=new Set(data.map(r=>r.prevId).filter(Boolean)),vs=sortRows(data.filter(r=>!ar.has(r.id)));
+ if(!vs.length){$("#msg").textContent="印刷するデータがありません。";return false}
+ const shown=new Set(Array.from(document.querySelectorAll("#list .card")).map(c=>c.dataset.k));
+ $("#prp").innerHTML='<h2 style="margin:0 0 4px;font-size:16px;color:var(--navy)">印刷する回線を選択</h2><p class="note" style="margin:0 0 6px">初期状態では、一覧に表示中の回線が選ばれています。印刷は、上から順に並べます。並び順の選択と▲▼で順序を指定できます。</p><div class="bar" style="margin:0"><button data-pa="1">全選択</button><button data-pn="1">全解除</button></div>'
+  +'<div style="margin:8px 0 4px"><label style="font-size:12px;color:var(--mu)">並び順</label><select id="prs"><option value="cur">現在の一覧の並び</option><option value="due">期日が近い順</option><option value="new">登録が新しい順</option><option value="owner">契約者順</option><option value="phone">電話番号順</option><option value="main">主回線を先頭</option></select></div>'
+  +'<div id="prlist">'+vs.map(r=>prRow(r,shown)).join("")+'</div>'
+  +'<div class="bar" style="margin:10px 0 0"><button class="p" data-pg="1">PDFを作成</button><button data-c="1">閉じる</button></div><p class="note" id="pcnt"></p>';updPcnt();return true}
+function orderPrint(kind){const ar=new Set(data.map(r=>r.prevId).filter(Boolean)),vs=data.filter(r=>!ar.has(r.id));let a;
+ if(kind==="due")a=sortRows(vs,"due");else if(kind==="new")a=vs;
+ else if(kind==="owner")a=vs.slice().sort((x,y)=>(x.owner||"").localeCompare(y.owner||"","ja")||(x.phone||"").localeCompare(y.phone||""));
+ else if(kind==="phone")a=vs.slice().sort((x,y)=>(x.phone||"").localeCompare(y.phone||""));
+ else if(kind==="main")a=sortRows(vs).slice().sort((x,y)=>(y.line==="主回線"?1:0)-(x.line==="主回線"?1:0));
+ else a=sortRows(vs);
+ const box=$("#prlist");a.forEach(r=>{const el=box.querySelector('[data-id="'+r.id+'"]');if(el)box.appendChild(el)})}
+function updPcnt(){const k=document.querySelectorAll("#prp input:checked").length;$("#pcnt").textContent=k+"件を選択中"}
+$("#prp").onchange=e=>{if(e.target.id==="prs"){orderPrint(e.target.value);return}updPcnt()};
+$("#prp").onclick=async e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.c){$("#prp").style.display="none";return}
+ if(b.dataset.pa||b.dataset.pn){document.querySelectorAll("#prp input").forEach(i=>{i.checked=!!b.dataset.pa});updPcnt();return}
+ if(b.dataset.up||b.dataset.dn){const row=b.closest(".pk"),box=row.parentNode;if(b.dataset.up){if(row.previousElementSibling)box.insertBefore(row,row.previousElementSibling)}else if(row.nextElementSibling)box.insertBefore(row.nextElementSibling,row);return}
+ if(b.dataset.pg){const ids=Array.from(document.querySelectorAll("#prlist .pk")).filter(r=>r.querySelector("input").checked).map(r=>r.dataset.id);if(!ids.length){$("#pcnt").textContent="回線を1つ以上選んでください。";return}
+  $("#msg").textContent="";await doPrint(ids);$("#pcnt").textContent=$("#msg").textContent||"作成しました。"}};
+$("#prB").onclick=()=>{const p=$("#prp");if(p.style.display==="block"){p.style.display="none";return}if(openPrint()){p.style.display="block";p.scrollIntoView({block:"start"})}};
+const BK="mnp_last_backup";
+function bkCheck(){let l="";try{l=localStorage.getItem(BK)||""}catch(e){}let m="";if(data.length){if(!l)m="まだCSVバックアップを書き出していません。";else{const d=-daysTo(l);if(d>=30)m="最後のCSVバックアップから"+d+"日たちました。"}}
+ const b=$("#bk");b.style.display=m?"block":"none";b.innerHTML=m?"<span>"+m+'</span> <button id="bkb" style="margin-top:6px">今すぐCSV書き出し</button>':""}
+$("#bk").onclick=e=>{if(e.target.id==="bkb")$("#exp").click()};
+function ymHtml(row,hd,sum){const by=len=>{const m={};data.forEach(r=>{const d=r.date;if(!d||d.length<len)return;const k=d.slice(0,len);(m[k]=m[k]||[]).push(r)});return m};const ys=by(4),ms=by(7);
+ return hd("年別の損益（契約日ベース）")+(Object.keys(ys).sort().reverse().map(k=>row(k+"年",ys[k].length+"件／損益"+yen(sum(ys[k],pl)))).join("")||row("データなし",""))
+  +hd("月別の損益（直近12か月・契約日ベース）")+(Object.keys(ms).sort().reverse().slice(0,12).map(k=>row(k.replace("-","年")+"月",ms[k].length+"件／損益"+yen(sum(ms[k],pl)))).join("")||row("データなし",""))}
+function showStats(){const ar=new Set(data.map(r=>r.prevId).filter(Boolean)),v=data.filter(r=>!ar.has(r.id)),act=v.filter(r=>r.status==="契約中");
+ const sum=(a,f)=>a.reduce((t,r)=>t+f(r),0),y=x=>"¥"+x.toLocaleString("ja-JP");
+ const instLeft=r=>(n(r.inst)&&n(r.instAmt)&&(monthsSince(r.date)||0)<n(r.inst))?n(r.instAmt):0;
+ const grp=(a,k)=>{const m={};a.forEach(r=>{const g=k(r)||"（未設定）";(m[g]=m[g]||[]).push(r)});return m};
+ const row=(l,t)=>'<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--bd)"><span>'+esc(l)+'</span><span style="text-align:right">'+esc(t)+"</span></div>";
+ const row2=(l,a)=>'<div style="padding:6px 0;border-bottom:1px solid var(--bd)"><div style="font-weight:700">'+esc(l)+'</div><div style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mu)">'+a.map(x=>'<span class="'+(x[1]||"")+'">'+esc(x[0])+"</span>").join("")+"</div></div>";
+ const hd=t=>'<h3 style="margin:14px 0 2px;color:var(--navy);font-size:14px">'+t+"</h3>";
+ const mon=sum(act,r=>n(r.monthly)),ins=sum(act,instLeft),tot=sum(data,pl),own=grp(data,r=>r.owner),own2=grp(act,r=>r.owner),cr=grp(act,r=>car(r,"to"));
+ $("#stp").innerHTML='<h2 style="margin:0 0 4px;font-size:16px;color:var(--navy)">集計</h2>'
+  +row("契約中の回線数",act.length+"件")+row("月額料金の合計",y(mon))+row("分割の月々支払額の合計（支払中）",y(ins))+row("月々の支出の目安",y(mon+ins))+row("未受取のCB（受取済チェックなし）",y(sum(data.filter(r=>r.status!=="キャンセル"&&r.cbDone!=="受取済"),r=>n(r.cb))))+row("通算損益（履歴含む）",yen(tot))
+  +hd("契約者別（損益は履歴含む）")+Object.keys(own).map(k=>{const a=own2[k]||[];const pt=sum(own[k],pl);return row2(k,[["契約中"+a.length+"件"],["月額"+y(sum(a,r=>n(r.monthly))+sum(a,instLeft))],["損益 "+yen(pt),pt>0?"pos":pt<0?"neg":""]])}).join("")
+  +hd("キャリア別（契約中・転入先）")+(Object.keys(cr).length?Object.keys(cr).map(k=>row2(k,[[cr[k].length+"件"],["月額"+y(sum(cr[k],r=>n(r.monthly)))]])).join(""):row("該当なし",""))
+  +ymHtml(row,hd,sum)+'<p class="note">月額は「月額料金」と、支払い中の分割の「月々支払額」の合計です。</p><div class="bar" style="margin:6px 0 0"><button data-c="1">閉じる</button></div>'}
+$("#stB").onclick=()=>{const p=$("#stp");if(p.style.display==="block"){p.style.display="none";return}showStats();p.style.display="block";p.scrollIntoView({block:"start"})};
+$("#stp").onclick=e=>{if(e.target.closest("[data-c]"))$("#stp").style.display="none"};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function dupFrom(id){const o=data.find(x=>x.id===id);if(!o)return;if(locked())return;const c={...o,id:undefined,phone:"",mnp:"",mnpExp:"",history:"",prevId:"",endDate:"",endCost:"",retd:"",cbDone:"",status:"契約中"};openForm(c);
+ $("#sw").textContent="「"+(o.phone||"")+"」の内容をコピーしています。電話番号などを入力して保存してください。";$("#sw").style.display="block";goForm()}
+async function doIcs(){const msg=$("#msg"),ar=new Set(data.map(r=>r.prevId).filter(Boolean)),vs=data.filter(r=>!ar.has(r.id)),T=today(),ev=[];
+ const add=(r,k,d,label,al)=>{if(!d||d<T)return;ev.push({uid:r.id+"-"+k+"@mnp",d,sum:"【"+label+"】"+(r.phone||"")+(r.owner?"（"+r.owner+"）":""),desc:[car(r,"to"),plan(r),r.device].filter(Boolean).join(" / "),al})};
+ vs.forEach(r=>{if(!isEnd(r)){add(r,"rel",addMonths(r.date,r.months),"解約可能",3);add(r,"ret",retDueA(r),"端末返却期限",14);add(r,"mnp",r.mnpExp,"MNP予約番号の期限",1)}
+  if(r.status!=="キャンセル"&&n(r.cb)>0&&r.cbDone!=="受取済")add(r,"cb",r.cbDate,"CB受取予定",3)});
+ if(!ev.length){msg.textContent="カレンダーに登録できる期日（今日以降）がありません。";return}
+ const E=x=>String(x).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n"),Y=d=>d.replace(/-/g,""),
+  nx=d=>{const t=new Date(d+"T00:00:00");t.setDate(t.getDate()+1);return t.getFullYear()+String(t.getMonth()+1).padStart(2,"0")+String(t.getDate()).padStart(2,"0")},
+  st=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//MNP管理//JA","CALSCALE:GREGORIAN"];
+ ev.forEach(e=>{L.push("BEGIN:VEVENT","UID:"+e.uid,"DTSTAMP:"+st,"DTSTART;VALUE=DATE:"+Y(e.d),"DTEND;VALUE=DATE:"+nx(e.d),"SUMMARY:"+E(e.sum));if(e.desc)L.push("DESCRIPTION:"+E(e.desc));
+  L.push("BEGIN:VALARM","TRIGGER:-P"+(e.al-1)+"DT15H","ACTION:DISPLAY","DESCRIPTION:"+E(e.sum),"END:VALARM","END:VEVENT")});
+ L.push("END:VCALENDAR");
+ try{msg.textContent=await saveFile(new Blob([L.join("\r\n")],{type:"text/calendar"}),"mnp-calendar-"+T+".ics")?"カレンダー用ファイル（"+ev.length+"件）を書き出しました。開くとカレンダーに追加できます。":"保存をキャンセルしました。"}
+ catch(e){msg.textContent="書き出しに失敗しました。"}}
+$("#icB").onclick=doIcs;
+function autoDevFrom(){if(editId)return;const e=$("#f_devFrom"),to=$("#f_to").value;if(!to)return;if(!e.value||e.dataset.auto==="1"){e.value=to;e.dataset.auto="1";$("#f_devFromOther").value=to==="その他"?$("#f_toOther").value:""}}
+function applyKeep(){const old=data.find(x=>x.id===pend),k=$("#keepdev");if(!old||!k)return;const e=$("#f_devFrom"),o=$("#f_devFromOther");
+ if(k.checked){$("#f_device").value=old.device||"";const h=!!old.devFrom;e.value=h?old.devFrom:(old.to||"");o.value=(h?old.devFromOther:old.toOther)||"";delete e.dataset.auto}
+ else{$("#f_device").value="";e.value="";o.value="";e.dataset.auto="1";autoDevFrom()}
+ toggleOther()}
+function switchFrom(id){const old=data.find(x=>x.id===id);if(!old||locked())return;openForm();
+ const set=(k,v)=>{$("#f_"+k).value=v||""};
+ set("phone",old.phone);set("owner",old.owner);set("user",old.user);set("from",old.to);set("fromOther",old.toOther);set("status","契約中");set("line",old.line);
+ pend=id;$("#sw").innerHTML=esc("乗り換え元："+(old.phone||"")+" "+(car(old,"to")||"")+" "+(plan(old)||"")+"。保存すると元の契約を「解約済」に変更し、履歴を記録します。")+(old.device?'<label><input type="checkbox" id="keepdev" checked>この端末（'+esc(old.device)+'）を引き続き使う（端末名と取得先キャリアを引き継ぐ）</label>':"");$("#sw").style.display="block";if(old.device)applyKeep();toggleOther();goForm()}
+$("#sw").onchange=e=>{if(e.target.id==="keepdev")applyKeep()};
+$("#newBtn").onclick=()=>openForm();$("#save").onclick=saveForm;$("#cancel").onclick=closeForm;
+$("#q").oninput=render;$("#sf").onchange=render;$("#so").onchange=render;$("#ff").onchange=render;$("#fo").onchange=render;
+$("#sf").innerHTML='<option value="">全ステータス</option>'+STATUS.map(x=>`<option>${x}</option>`).join("");
+// ===== 損益シミュレーター（契約前の試算。この端末に保存） =====
+const SIMK="mnp_sim_v1";let sims=[];
+const simNew=()=>({name:"",to:"",mode:"購入",buy:"",sell:"",instAmt:"",pay:"",pfeeAmt:"",fee:"",cb:"",monthly:"",months:"6"});
+function simLoad(){try{sims=JSON.parse(localStorage.getItem(SIMK)||"[]")}catch(e){sims=[]}if(!Array.isArray(sims)||!sims.length)sims=[simNew()];sims=sims.slice(0,4).map(s=>({...simNew(),...s}))}
+function simSave(){setList(SIMK,sims)}
+const progName=to=>RETURN_MAP[to]||"返却プログラム";
+function simCalc(s){const prog=s.mode!=="購入",pi=prog?PROGRAM_INFO[progName(s.to)]:null;let dev=0,note="",amt=0,pay=0,pf=0,est=false;
+ if(prog){amt=n(s.instAmt);if(!amt&&pi&&pi.n===48&&n(s.buy)){amt=Math.floor(n(s.buy)/48);est=true}
+  pay=s.pay!==""?n(s.pay):(pi?pi.pay:0);pf=s.pfeeAmt!==""?n(s.pfeeAmt):(pi?pi.feeAmt:0);dev=amt*pay+pf;
+  note=amt?"¥"+amt.toLocaleString()+" × "+pay+"回"+(pf?" ＋ 利用料¥"+pf.toLocaleString():"")+(est?"（月々は端末価格÷48で試算）":""):"月々の分割支払額を入力してください"}
+ else{dev=n(s.buy)-n(s.sell);note=n(s.buy)||n(s.sell)?"購入¥"+n(s.buy).toLocaleString()+" − 売却¥"+n(s.sell).toLocaleString():""}
+ const mt=n(s.monthly)*n(s.months),p=-dev-n(s.fee)+n(s.cb)-mt,has=!!(n(s.buy)||n(s.sell)||amt||n(s.cb)||n(s.monthly)||n(s.fee));
+ return{prog,pi,dev,note,amt,est,pay,pf,mt,p,has,per:n(s.months)?Math.round(p/n(s.months)):null}}
+function simField(i,k,l,t,v,hide){const id="s"+i+"_"+k;let c;
+ if(t==="car")c=`<select id="${id}" data-i="${i}" data-k="${k}"><option value="">選択</option>${CARRIERS.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("")}</select>`;
+ else if(t==="mode")c=`<select id="${id}" data-i="${i}" data-k="${k}"><option value="購入"${v==="購入"?" selected":""}>購入して売却</option><option value="prog"${v!=="購入"?" selected":""}>${esc(progName(sims[i].to))}</option></select>`;
+ else c=`<input id="${id}" data-i="${i}" data-k="${k}" type="text" ${t==="num"?'inputmode="numeric" autocomplete="off"':""} value="${esc(v)}">`;
+ return `<div${hide?' style="display:none"':""}${k==="name"?' class="full"':""}><label for="${id}">${l}</label>${c}</div>`}
+function simCard(s,i){const prog=s.mode!=="購入",pi=prog?PROGRAM_INFO[progName(s.to)]:null;
+ return `<div class="sim" data-i="${i}"><div class="grid">`
+ +simField(i,"name","案件名（メモ）","text",s.name)+simField(i,"to","転入先キャリア","car",s.to)+simField(i,"mode","端末の扱い","mode",s.mode)
+ +simField(i,"buy",prog?"端末価格（任意）":"端末購入価格","num",s.buy)+simField(i,"sell","売却見込額","num",s.sell,prog)
+ +simField(i,"instAmt","月々の分割支払額","num",s.instAmt,!prog)+simField(i,"pay","返却までの支払回数"+(pi?"（空欄="+pi.pay+"）":""),"num",s.pay,!prog)+simField(i,"pfeeAmt","プログラム利用料"+(pi?"（空欄=¥"+pi.feeAmt.toLocaleString()+"）":""),"num",s.pfeeAmt,!prog)
+ +simField(i,"fee","事務手数料等","num",s.fee)+simField(i,"cb","特典・CB","num",s.cb)+simField(i,"monthly","月額料金","num",s.monthly)+simField(i,"months","保有月数","num",s.months)
+ +`</div>${pi?`<p class="note" style="margin:6px 0 0">【${esc(progName(s.to))}】${esc(pi.when)}</p>`:""}<div class="sres" id="sr${i}"></div>
+ <div class="sbtn"><button class="p" data-reg="${i}">この内容で登録</button>${sims.length>1?`<button class="d" data-rm="${i}">削除</button>`:""}</div></div>`}
+function simResults(){const cs=sims.map(simCalc),valid=cs.filter(c=>c.has),best=valid.length>1?Math.max(...valid.map(c=>c.p)):null;
+ cs.forEach((c,i)=>{const el=$("#sr"+i);if(!el)return;const isBest=best!==null&&c.has&&c.p===best;el.closest(".sim").classList.toggle("best",isBest);
+  el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="note" style="margin:0">予想損益</span>${isBest?'<span class="tag gn">いちばんお得</span>':""}</div><div class="pl ${c.p>0?"pos":c.p<0?"neg":""}">${c.has?yen(c.p):"—"}</div>`
+  +`<dl><dt>端末の実質負担</dt><dd>${c.dev?"¥"+c.dev.toLocaleString():"¥0"}</dd>${c.note?`<dt></dt><dd class="note" style="margin:0">${esc(c.note)}</dd>`:""}<dt>事務手数料等</dt><dd>¥${n(sims[i].fee).toLocaleString()}</dd><dt>特典・CB</dt><dd>+¥${n(sims[i].cb).toLocaleString()}</dd><dt>維持費（${n(sims[i].months)}か月）</dt><dd>¥${c.mt.toLocaleString()}</dd>${c.has&&c.per!==null?`<dt>1か月あたり</dt><dd class="${c.per>0?"pos":c.per<0?"neg":""}">${yen(c.per)}</dd>`:""}</dl>`})}
+function renderSim(){$("#simp").innerHTML='<h2>損益シミュレーター</h2><p class="note" style="margin:0">契約する前に、案件ごとの損益を試算できます。最大4件まで並べて比べられます。入力内容はこの端末に保存されます。</p>'
+ +'<div class="sims">'+sims.map(simCard).join("")+'</div><div class="bar" style="margin:10px 0 0">'+(sims.length<4?'<button data-add="1">＋ 候補を追加</button>':"")+'<button data-c="1">閉じる</button></div>'
+ +'<p class="note">予想損益 ＝ 特典・CB − 端末の実質負担 − 事務手数料等 − 月額料金×保有月数。返却プログラムの条件は目安です。</p>';simResults()}
+$("#simp").addEventListener("input",e=>{const t=e.target,i=t.dataset.i,k=t.dataset.k;if(i==null||!k||t.tagName==="SELECT")return;sims[+i][k]=t.value;simSave();simResults()});
+$("#simp").addEventListener("change",e=>{const t=e.target,i=t.dataset.i,k=t.dataset.k;if(i==null||!k||t.tagName!=="SELECT")return;sims[+i][k]=t.value;simSave();renderSim()});
+$("#simp").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.c){$("#simp").style.display="none";return}
+ if(b.dataset.add){sims.push(simNew());simSave();renderSim();return}
+ if(b.dataset.rm!=null){sims.splice(+b.dataset.rm,1);if(!sims.length)sims=[simNew()];simSave();renderSim();return}
+ if(b.dataset.reg!=null){if(locked())return;const s=sims[+b.dataset.reg],c=simCalc(s),z0=v=>v===""?"":String(n(v));
+  const r={status:"契約中",to:s.to,buy:z0(s.buy),sell:c.prog?"":z0(s.sell),fee:z0(s.fee),cb:z0(s.cb),monthly:z0(s.monthly),months:z0(s.months)||"6",memo:s.name?"試算：「"+s.name+"」":""};
+  if(c.prog){r.acq=progName(s.to);r.instAmt=c.amt&&!c.est?String(c.amt):z0(s.instAmt);r.inst=c.pi?String(c.pi.n):"";r.pfeeAmt=String(c.pf);r.pfee=c.pf?"あり":"なし"}else r.acq="購入";
+  openForm(r);$("#ft").textContent="新規登録";$("#sw").textContent="シミュレーターの内容を入力しました。電話番号や契約日などを入力して保存してください。";$("#sw").style.display="block"}});
+$("#simB").onclick=()=>{const p=$("#simp");if(p.style.display==="block"){p.style.display="none";return}simLoad();renderSim();p.style.display="block";p.scrollIntoView({block:"start"})};
+buildForm();load();showWarn();render();
+if("serviceWorker"in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script></body></html>
