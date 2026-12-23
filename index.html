@@ -487,7 +487,7 @@ const BK="mnp_last_backup",BKS="mnp_backup_sig";
 const sigOf=()=>Object.fromEntries(data.map(r=>{let h=5381;for(const c of JSON.stringify(Object.keys(r).filter(k=>r[k]!=="").sort().map(k=>[k,r[k]])))h=(h*33^c.codePointAt(0))>>>0;return[r.id,h.toString(36)]}));
 function unsaved(){try{const o=JSON.parse(localStorage.getItem(BKS)||"null");if(!o||typeof o!=="object")return null;const c=sigOf();return Object.keys({...o,...c}).filter(k=>o[k]!==c[k]).length}catch(e){return null}}
 function bkCheck(){let l="";try{l=localStorage.getItem(BK)||""}catch(e){}let m="";const u=unsaved();if(data.length){if(!l)m="まだCSVバックアップを書き出していません。";else if(u===null)m="控えを取っていない変更を、ここでお知らせするようになりました。始めるために、一度CSVを書き出してください。";else if(u)m="控えを取っていない変更があります（"+u+"件の契約）。";else{const d=-daysTo(l);if(d>=30)m="最後のCSVバックアップから"+d+"日たちました。"}}
- const b=$("#bk");b.style.display=m?"block":"none";b.innerHTML=m?"<span>"+m+'</span> <button id="bkb" style="margin-top:6px">今すぐCSV書き出し</button>':""}
+ const b=$("#bk");b.style.display=m?"block":"none";b.innerHTML=m?"<span>"+m+'</span> <button id="bkb" style="display:block;margin-top:8px">今すぐCSV書き出し</button>':""}
 $("#bk").onclick=e=>{if(e.target.id==="bkb")$("#exp").click()};
 function ymHtml(row,hd,sum){const by=len=>{const m={};data.forEach(r=>{const d=r.date;if(!d||d.length<len)return;const k=d.slice(0,len);(m[k]=m[k]||[]).push(r)});return m};const ys=by(4),ms=by(7);
  return hd("年別の損益（契約日ベース）")+(Object.keys(ys).sort().reverse().map(k=>row(k+"年",ys[k].length+"件／損益"+yen(sum(ys[k],pl)))).join("")||row("データなし",""))
