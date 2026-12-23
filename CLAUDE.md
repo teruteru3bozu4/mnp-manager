@@ -26,6 +26,7 @@ GitHub Pages で公開: https://teruteru3bozu4.github.io/mnp-manager/ （main �
 |---|---|
 | mnp_manager_v1 | 契約データ |
 | mnp_names_v1 / mnp_sim_v1 / mnp_last_backup | 名前一覧 / 試算 / 最終バックアップ日 |
+| mnp_backup_sig | 最後にCSVを書き出した時点の内容の印（控えのない変更を数えるため） |
 | mnpData | 最初の版のデータ。読むだけで、消さない |
 | mnpData_checked | 最初の版のデータを確認済みの印 |
 | （キー名）_before_update | 変換・作り直しの前の控え。中身が違う控えがあれば、末尾に時刻を付けて増やす |
@@ -42,7 +43,7 @@ installments→inst  installmentMonthly→instAmt  purchase→buy  sale→sell
 fromCustom→fromOther  toCustom→toOther  planCustom→planOther  previousId→prevId
 ```
 id / phone / user / from / to / date / plan / device / fee / monthly / cb / months / status / memo / history は同名。
-新しい版だけの項目: devFrom, devFromOther, retd, cbDate, cbDone, endDate, endCost。
+新しい版だけの項目: devFrom, devFromOther, retd, cbDate, cbDone, endDate, endCost, opts（オプション。JSON の文字列）。
 
 - 旧版は、独自のキャリア名・プラン名を `to` などに直接入れる。新版は `to="その他"` と `toOther=名前` に分ける（プランは `"その他（直接入力）"` と `planOther`）。`norm()` がCSVの読み込み時も含めて直す。
 - 旧版のCSVは日本語の見出しが共通なので、新版の「CSV読み込み」で取り込める。最初の版だけは「端末名」の見出しが「端末」なので、`HEAD_ALT` で対応している（テストで確認済み）。
