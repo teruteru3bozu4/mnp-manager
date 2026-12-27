@@ -111,6 +111,7 @@ a{color:var(--ac)}
 <div id="history" hidden><section><h2>履歴</h2><p class="s" id="hs"></p><div id="hl"></div></section>
 <section><h2>控えと引っ越し</h2><p class="s">今の台の記録と履歴を、文字にしてコピーします。メモ帳などに貼れば控えになり、別の版や別のスマホに移すときにも使えます。</p>
 <button class="go" id="copy">全部の記録をコピー</button>
+<div id="ob" hidden><p class="s" id="cm" role="status" style="margin:8px 0"></p><textarea id="out" rows="4" readonly aria-label="コピーする記録の文字"></textarea></div>
 <label for="inp" style="margin-top:14px">コピーした記録を貼り付け<textarea id="inp" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label><button id="load" style="width:100%;font-weight:700;margin-top:8px">貼り付けた記録を読み込む</button><p class="s" id="im" role="status" style="margin-top:8px"></p></section></div>
 <div id="table" hidden></div>
 </main>
@@ -285,7 +286,9 @@ function hist(){
   $('hl').innerHTML=a.length?a.map(x=>{const s=clean(x.s),r=judge(s),d=new Date(+x.at||0);return`<div class="hist"><div class="hd"><b>${esc(s.memo||'メモなし')}</b><span class="s">${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}</span></div><span class="n">設定4以上 ${pc(r.hi)}</span><div class="s">${r.G}G　BIG ${r.B}　REG ${r.R}　最有力 設定${r.p.indexOf(Math.max(...r.p))+1}</div>${s.log.length?`<details><summary>ボーナスの記録 ${s.log.length}回</summary>${order(s).map(e=>`<div class="s">${NM[e.k]} ${e.g?comma(e.g)+'G':'ゲーム数未入力'}　${line(e)}</div>`).join('')}</details>`:''}<div class="row"><button data-open="${esc(x.id)}">続きから開く</button><button data-del="${esc(x.id)}">${arm.id===String(x.id)?'もう一度押すと削除':'削除'}</button></div></div>`}).join(''):'<p>まだありません。「カウント」の一番下から保存できます。</p>';
 }
 async function flush(){if(!col)return;for(const x of[...pend]){try{await col.doc(x.id).set({kind:'log',at:x.at,s:x.s});rows=[...(rows||[]).filter(y=>y.id!==x.id),x];pend=pend.filter(y=>y.id!==x.id);ls(KP,pend)}catch(e){break}}if(tab==='history')hist()}
-const unpack=t=>{try{t=String(t).trim();if(!t.startsWith('HANA1:'))return null;const o=JSON.parse(t.slice(6));if(!o||typeof o!=='object')return null;const f=s=>s&&(s.g||s.b||s.r||s.log.length)?s:null;
+// 引っ越し用: 初期値と同じ項目を省いて短くする（読むときは clean が初期値を補う）
+const lean=s=>{const d=blank(),o={w:s.w};for(const k in d)if(k!=='w'&&k!=='log'&&JSON.stringify(s[k])!==JSON.stringify(d[k]))o[k]=s[k];o.log=s.log.map(e=>{const x={id:e.id,k:e.k};if(e.g)x.g=e.g;if(e.sui)x.sui=e.sui;if(e.lamp>=0)x.lamp=e.lamp;if(e.side>=0)x.side=e.side;if(e.x)x.x=true;return x});return o};
+const unpack=t=>{try{t=String(t).trim();const at=t.indexOf('HANA1:');if(at<0)return null;t=t.slice(at,t.lastIndexOf('}')+1);const o=JSON.parse(t.slice(6));if(!o||typeof o!=='object')return null;const f=s=>s&&(s.g||s.b||s.r||s.log.length)?s:null;
   return{now:f(clean(o.now)),log:(Array.isArray(o.log)?o.log:[]).filter(x=>x&&/^s\d{1,20}$/.test(x.id)&&x.s).slice(0,2000).map(x=>({id:x.id,at:Number(x.at)||0,s:clean(x.s)}))}}catch(e){return null}};
 let at;const once=(k,fn,on,off)=>{clearTimeout(at);if(arm.id===k){arm={};fn();return}arm={id:k};on();at=setTimeout(()=>{arm={};off()},4000)};
 
@@ -310,8 +313,11 @@ document.addEventListener('click',e=>{
   if(b.id==='undo'){if(past.length){S=clean(JSON.parse(past.pop()));keep();show()}return}
   if(b.id==='save'){if(!judge(S).f.length){$('msg').textContent='ゲーム数などを入れてから保存してください。';return}
     pend=[...pend,{id:'s'+Date.now(),at:Date.now(),s:JSON.parse(JSON.stringify(S))}];const ok=ls(KP,pend);$('msg').textContent=ok||col?'履歴に保存しました。':'この画面を閉じると消えます。端末に保存できませんでした。';flush();return}
-  if(b.id==='copy'){const t='HANA1:'+JSON.stringify({now:S,log:all().map(x=>({id:x.id,at:x.at,s:x.s}))}),ng=()=>{$('inp').value=t;$('inp').focus();$('inp').select();$('im').textContent='自動でコピーできませんでした。下の欄に出した文字を全部選んでコピーしてください。'};
-    try{navigator.clipboard.writeText(t).then(()=>{$('im').textContent=`コピーしました（今の台と履歴${all().length}件）。`},ng)}catch(e){ng()}return}
+  if(b.id==='copy'){ // iPhoneやClaudeアプリの中ではコピーが拒否されることがあるため、2つの方法を試し、文字も必ず画面に出す
+    const o=$('out'),how='貼り付けても文字が出ないときは、下の欄を長押しし、「すべてを選択」→「コピー」の順に押してください。',done=()=>{$('cm').textContent=`コピーしました（今の台と履歴${all().length}件）。${how}`};
+    $('ob').hidden=false;o.value='HANA1:'+JSON.stringify({now:lean(S),log:all().map(x=>({id:x.id,at:x.at,s:lean(clean(x.s))}))});$('cm').textContent=`自動でコピーできませんでした。${how.slice(how.indexOf('下の'))}`;
+    o.focus();o.setSelectionRange(0,o.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(ok)done();
+    try{navigator.clipboard.writeText(o.value).then(done,()=>{})}catch(e){}return}
   if(b.id==='load'){const o=unpack($('inp').value);if(!o){$('im').textContent='読み込めませんでした。「全部の記録をコピー」で写した文字を、欠けないように全部貼り付けてください。';return}
     const run=()=>{const have=new Set(all().map(x=>String(x.id))),n=o.log.filter(x=>!have.has(x.id));pend=[...pend,...n];const ok=ls(KP,pend);if(o.now)act(()=>{S=o.now});$('inp').value='';b.textContent='貼り付けた記録を読み込む';flush();hist();$('im').textContent=ok||col?`読み込みました（${o.now?'今の台と':''}履歴${n.length}件）。`:'読み込みましたが、この端末に保存できませんでした。'};
     if(!o.now||!judge(S).f.length&&!S.log.length)return run();
