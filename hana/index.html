@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ハナハナホウオウ天翔 設定判別</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#c8102e" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#a30d26" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="天翔 判別">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<style>
+@font-face{font-family:'Dela Gothic One';src:url(./num.woff2) format('woff2');font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d070c);--ink:light-dark(#2b080f,#ffeef0);--sub:light-dark(#74484f,#d3a4ab);--line:light-dark(#efd3d7,#4d1f28);--soft:light-dark(#fdeef0,#2f0f16);--red:light-dark(#c8102e,#a30d26);--ac:light-dark(#00707c,#5fd3dd);--acink:light-dark(#fff,#05282c);--bad:light-dark(#b00020,#ff9aa8);
+--blue:#1b63d6;--yellow:#ffd21f;--green:#13803d;--lred:#d8202f;--num:"Dela Gothic One","Hiragino Sans",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:82px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:12px;background:var(--soft);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+#top{background:var(--red);color:#fff;position:relative;overflow:hidden;border:0;border-radius:16px;margin:18px 0 0;padding:0}
+#top .in{position:relative;padding-left:16px;padding-right:16px;padding-top:14px;padding-bottom:16px}
+#flower{position:absolute;right:-30px;top:-34px;width:140px;height:140px}
+h1{font-size:16px;margin:0;font-weight:700;position:relative}
+#lead{position:relative;display:flex;align-items:baseline;gap:10px;margin-top:4px}
+#lead b{font:400 44px/1.1 var(--num);white-space:nowrap}#lead b.lg{font-size:30px;line-height:48px}#lead span{font-size:15px;font-weight:700}
+#say{position:relative;margin:4px 0 0;font-size:14px;min-height:2.9em;max-width:calc(100% - 76px)}
+#bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:8px;position:relative}
+#bars div{text-align:center;font-size:13px;font-weight:700}
+#bars i{display:flex;align-items:flex-end;height:74px;background:#00000038;border-radius:8px;overflow:hidden;margin:2px 0}
+#bars i::before{content:"";width:100%;height:var(--h,0%);background:#fff;transition:height .25s}
+#bars .hit i::before{background:#ffe04a}
+#bars small{display:block;font:400 17px/1.2 var(--num)}
+#sure{position:relative;background:#fff;color:#8d0a20;font-weight:700;border-radius:10px;padding:8px 12px;margin:10px 0 0;font-size:15px}
+#mini{position:sticky;top:0;z-index:5;width:100%;border-radius:0;background:var(--red);color:#fff;font-weight:700;padding:calc(6px + env(safe-area-inset-top,0px)) 16px 6px;display:block;text-align:center;min-height:48px;line-height:1.35}.ml{display:flex;justify-content:center;align-items:baseline;gap:20px}#m3{display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#m3:empty{display:none}#mini:active{transform:none}#mini b{font:400 24px/1.4 var(--num);margin-left:6px}
+section{padding:18px 0;border-bottom:1px solid var(--line)}
+h2{font-size:18px;margin:0 0 2px;line-height:1.35}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+p{margin:0 0 10px}.s{font-size:14px;color:var(--sub);line-height:1.55}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cnt{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:4px}
+.cnt .plus{grid-column:1/-1;min-height:104px;display:grid;place-content:center;gap:0;line-height:1.2;font-weight:700;font-size:15px}
+.cnt .plus b{font:400 42px/1.05 var(--num)}
+.cnt .rate{align-self:center;font-size:14px;color:var(--sub);line-height:1.35}
+.big .plus{background:var(--red);color:#fff}.reg .plus{background:var(--ac);color:var(--acink)}
+.minus{font-size:22px;font-weight:700;background:none;border:1px solid var(--line)}
+.c0{background:var(--blue)}.c1{background:var(--yellow);color:#33260a}.c2{background:var(--green)}.c3{background:var(--lred)}
+.c4{background:linear-gradient(135deg,#b3122a,#8a5200 28%,#1b6b34 52%,#1b55b8 76%,#7a2796)}
+.pill{border:1px solid var(--line);background:none;padding:0 14px;font-size:14px;font-weight:700;white-space:nowrap}
+.pill[aria-pressed=true]{background:var(--ac);color:var(--acink);border-color:var(--ac)}
+textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;padding:10px 12px;font:16px/1.4 inherit;font-family:inherit;display:block}input,select{width:100%;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:18px}
+label{display:block;font-size:14px;font-weight:700}
+#g{height:64px;font:400 32px/1 var(--num);text-align:center}
+.step{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0}.step button{font-weight:700;padding:0}
+details{margin-top:8px}summary::before{content:'＋';margin-right:4px}details[open] summary::before{content:'－'}summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--ac);cursor:pointer}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.warn{color:var(--bad);font-weight:700;font-size:14px;margin:8px 0 0}
+#prior{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}#prior button{padding:6px}
+#why{list-style:none;margin:0;padding:0}#why li{padding:14px 0;border-top:1px solid var(--line)}#why .t{display:flex;justify-content:space-between;gap:12px;align-items:baseline}#why .t b{font-size:16px}#why em{font-style:normal;font-weight:700;font-size:14px;white-space:nowrap}#wsum{font-weight:700;margin:4px 0 8px}
+.lk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px;text-align:center;font-size:13px;line-height:1.35}.lk i{display:flex;align-items:flex-end;height:36px;background:var(--soft);border-radius:6px;overflow:hidden}.lk i::before{content:"";width:100%;height:var(--h);background:var(--sub)}.lk .m i::before{background:var(--red)}.lk .m{font-weight:700}.lk span{display:block;color:var(--sub)}
+.up{color:var(--ac)}.dn{color:var(--bad)}
+.go{background:var(--ac);color:var(--acink);font-weight:700;width:100%;margin-top:10px}
+.hist{padding:14px 0;border-bottom:1px solid var(--line)}.hist .n{font:400 24px/1.2 var(--num)}
+.hist .row{display:flex;gap:8px;margin-top:8px}.hist .row button{flex:1;font-weight:700;font-size:14px}
+.sum td,.sum th{text-align:center;padding:8px 2px}.sum td{font:400 17px/1.2 var(--num)}.sum td:first-child,.sum th:first-child{text-align:left;font-family:inherit;font-size:14px;font-weight:700}.sum .z{opacity:.4}.sum .wd{font-family:inherit;font-size:13px}#todo{width:100%;font-weight:700;font-size:14px;margin-bottom:10px;padding:8px 12px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;margin-bottom:8px}
+th,td{padding:7px 5px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.ed{border:2px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}.ed h3{font-size:16px;margin:0 0 6px;line-height:1.4}.ed .f{font-size:14px;font-weight:700;margin:10px 0 4px}
+.ed .gr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.ed .gr button{padding:0 12px;font-size:14px;font-weight:700}
+.pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.pick.p5{grid-template-columns:repeat(5,minmax(0,1fr))}.pick button{color:#fff;font-weight:700;padding:0;min-height:48px;line-height:1.15}.pick .c1{color:#33260a}.pick .cw{background:#fff;color:#2b080f;border:2px solid #b98d94}
+.pick [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}.pick [aria-pressed=true]::after{content:"✓";display:block;font-size:13px}
+.sw{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;text-align:center}.sw b{font:400 28px/1 var(--num)}.sw button{font-size:22px;font-weight:700}
+.rec{border-bottom:1px solid var(--line)}.rec>button{width:100%;background:none;border-radius:0;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:10px 0;line-height:1.35}
+.rec .ed{margin:0 0 14px}.tagb,.tagr{border-radius:8px;text-align:center;font-weight:700;font-size:14px;padding:5px 0;background:var(--red);color:#fff}.tagr{background:var(--ac);color:var(--acink)}
+.rec b{font:400 20px/1.2 var(--num)}.rec .s{display:block}.dot{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-1px;margin-right:3px;border:1px solid #0004}.dot.cw{background:#fff;border-color:#b98d94}
+nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+nav div{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+nav button{background:none;font-weight:700;font-size:13px;min-height:50px;padding:0}nav [aria-current=page]{background:var(--red);color:#fff}
+#undo{background:var(--soft)}#undo:disabled{opacity:.45}
+a{color:var(--ac)}
+@media(min-width:860px){#count{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}#bars i{height:96px}#say{max-width:70%;min-height:0}#flower{width:190px;height:190px;right:0}#bars{padding-right:190px}#count section:last-child,#top,#ws{grid-column:1/-1}#why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}}
+@media(max-width:350px){#lead b{font-size:38px}#lead b.lg{font-size:25px}.lamps{gap:5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<button id="mini" type="button"><span class="ml"><span id="m1"></span><span id="m2"></span></span><span id="m3"></span></button>
+<main class="wrap">
+<div id="count">
+<section><h2>ボーナスを記録</h2><p class="s">引いたらタップし、すぐ下の欄にその1回の内容を入れます。</p><div class="two" id="bonus"></div><div id="last"></div></section>
+<section><h2>ゲーム数</h2><p class="s">データカウンターの総ゲーム数</p>
+<input id="g" type="text" inputmode="numeric" autocomplete="off" aria-label="現在の総ゲーム数" placeholder="0">
+<div class="step" id="step"></div>
+<details id="sd"><summary>途中から打ち始めたとき</summary><p class="s">座った時点の数字を入れます。前の人の分もボーナス確率の計算に使います。</p>
+<div class="three"><label for="g0">総ゲーム数<input id="g0" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></label><label for="b0">BIG<input id="b0" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></label><label for="r0">REG<input id="r0" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></label></div></details>
+<p class="warn" id="w1" hidden></p></section>
+<section><h2>集計</h2><p class="s">ボーナスごとの記録から自動で作ります。</p><button id="todo" data-t="log" hidden></button><div id="agg"></div><button class="pill" data-u="sui" style="width:100%"></button><p class="warn" id="w2" hidden></p></section>
+<section><h2>ベル</h2><p class="s">ボーナス中を除く、通常時のベルです。数えていなければ「使わない」のままにします。</p><div class="two" id="koyaku"></div><p class="warn" id="w3" hidden></p></section>
+<section id="top"><div class="in">
+<svg id="flower" viewBox="-100 -100 200 200" aria-hidden="true"><g id="petals"></g><path d="M0 0Q-18 30-52 46" fill="none" stroke="#ffe04a" stroke-width="7" stroke-linecap="round"/><g fill="#ffe04a"><circle cx="-52" cy="46" r="7"/><circle cx="-42" cy="52" r="5"/><circle cx="-58" cy="35" r="5"/><circle cx="-34" cy="28" r="4"/></g></svg>
+<h1>ハナハナホウオウ～天翔～</h1>
+<div id="lead"><span>設定4以上</span><b id="hi">–</b></div>
+<p id="say" aria-live="polite"></p>
+<div id="bars"></div><p id="sure" hidden></p>
+</div></section>
+<section id="ws"><h2>判別の根拠</h2><p id="wsum"></p><p class="s">棒が高い設定ほど、今の結果が出やすいことを示します。棒の下は、その設定での目安の値です。倍率は、設定4〜6が設定1〜3の何倍ありえるか（平均どうしの比較）。</p><ul id="why"></ul></section>
+<section><h2>お店の設定の入り方</h2><p class="s">同じ台データでも、設定の入りやすさで結果が変わります。割合は仮の目安です。</p><div id="prior"></div><div id="cust" class="three" style="margin-top:10px" hidden></div></section>
+<section><h2>この台を保存</h2><label for="memo">店名・台番号・メモ<input id="memo" type="text" maxlength="80" autocomplete="off"></label><button class="go" id="save">履歴に保存</button><p class="s" id="msg" role="status" style="margin-top:8px"></p><button id="reset" style="width:100%;font-weight:700">数えた内容を消して次の台へ</button></section>
+</div>
+<div id="log" hidden><section><h2>ボーナスの記録</h2><p class="s">行をタップすると、内容を直せます。変更は集計と判別にすぐ反映されます。</p><div class="two"><button class="pill" data-add="b">BIGを追加</button><button class="pill" data-add="r">REGを追加</button></div><div id="ll" style="margin-top:8px"></div></section></div>
+<div id="history" hidden><section><h2>履歴</h2><p class="s" id="hs"></p><div id="hl"></div></section>
+<section><h2>控えと引っ越し</h2><p class="s">今の台の記録と履歴を、文字にしてコピーします。メモ帳などに貼れば控えになり、別の版や別のスマホに移すときにも使えます。</p>
+<button class="go" id="copy">全部の記録をコピー</button>
+<label for="inp" style="margin-top:14px">コピーした記録を貼り付け<textarea id="inp" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label><button id="load" style="width:100%;font-weight:700;margin-top:8px">貼り付けた記録を読み込む</button><p class="s" id="im" role="status" style="margin-top:8px"></p></section></div>
+<div id="table" hidden></div>
+</main>
+<nav aria-label="画面の切り替え"><div><button data-t="count">カウント</button><button data-t="log">記録</button><button data-t="history">履歴</button><button data-t="table">数値表</button><button id="undo">1つ戻す</button></div></nav>
+<script>
+{
+const $=i=>document.getElementById(i),E=Math.exp,L=Math.log;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// ===== 数値（2026年12月に検索で照合）。並びは設定1〜6 =====
+const BIG=[297,284,273,262,249,236],REG=[496,458,425,397,366,337],GOU=[186,175,166,157,148,139],PAY=[97,99,101,103,106,109];
+const BELL=[7.50,7.45,7.39,7.32,7.30,7.24],SUIKA=[47.2,44.4,40.3,39.8,35.1,32.1],BIG_G=24;
+const COL=['青','黄','緑','赤','虹'];
+const SIDE=[[37.2,24.6,23.0,15.3,.05],[23.5,34.3,17.9,24.2,.09],[32.9,23.6,26.5,16.8,.21],[21.4,32.6,17.5,28.3,.12],[31.2,20.1,28.6,19.7,.51],[24.6,24.9,24.8,24.8,1.01]];
+const RA=[[0,0,0,0,0],[1.17,0,0,0,0],[1.15,1.07,0,0,0],[2.63,1.42,1.26,0,0],[2.38,2.42,1.48,.97,0],[2.09,2.30,2.47,1.32,.94]];
+const BA=[[4.16,3.56,1.93,1.96,.03],[4.48,3.71,2.71,1.68,.20],[4.15,4.12,2.71,2.23,.05],[5.56,4.73,2.90,1.85,.08],[5.60,4.26,3.18,2.17,.15],[5.90,5.17,3.26,2.17,.36]];
+const PRI={flat:['均等',[1,1,1,1,1,1]],low:['低設定が多い',[40,25,15,10,6,4]],high:['イベント日',[15,12,17,22,18,16]],own:['自分で決める',null]};
+const sum=a=>a.reduce((x,y)=>x+y,0),Z=()=>[0,0,0,0,0];
+const blank=()=>({g:0,g0:0,b0:0,r0:0,b:0,r:0,bell:0,sui:0,side:Z(),ra:Z(),ba:Z(),w:{ra:0,ba:0},use:{bell:false,sui:false},pri:'flat',own:[1,1,1,1,1,1],memo:'',log:[],t:0});
+const int=v=>{const n=parseInt(String(v??'').replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[^0-9]/g,''),10);return n>0?Math.min(n,99999):0};
+// 保存データは型と範囲を確かめてから使う
+const clean=o=>{const d=blank();if(!o||typeof o!=='object')return d;for(const k of['g','g0','b0','r0','b','r','bell','sui'])d[k]=int(o[k]);for(const k of['side','ra','ba'])if(Array.isArray(o[k]))d[k]=d[k].map((_,i)=>int(o[k][i]));for(const k in d.use)d.use[k]=!!o.use?.[k];if(o.w)for(const k in d.w)d.w[k]=int(o.w[k]);else{if(o.use?.ra)d.w.ra=Math.max(0,d.r-sum(d.ra));if(o.use?.ba)d.w.ba=Math.max(0,d.b-(o.asa?1:0)-sum(d.ba))}/* 白がなかった版の記録は、残りを白とみなす */if(Object.hasOwn(PRI,o.pri))d.pri=o.pri;if(Array.isArray(o.own))d.own=d.own.map((_,i)=>int(o.own[i]));d.memo=String(o.memo??'').slice(0,80);d.t=Number(o.t)||0;
+  // 記録: k=種類 g=当たったゲーム数(0は未入力) sui=スイカ lamp=終了後(-1未入力,0白,1〜5色) side=REG中(-1未入力,0〜4色) x=ランプを判別から除く
+  const ids=new Set(),pick=(v,m)=>Number.isInteger(v)&&v>=0&&v<=m?v:-1;
+  if(Array.isArray(o.log))for(const e of o.log.slice(-500)){const id=String(e?.id??'');if(!/^[\w-]{1,40}$/.test(id)||ids.has(id)||(e.k!=='b'&&e.k!=='r'))continue;ids.add(id);d.log.push({id,k:e.k,g:int(e.g),sui:e.k==='b'?int(e.sui):0,lamp:pick(e.lamp,5),side:e.k==='r'?pick(e.side,4):-1,x:e.k==='b'&&!!e.x})}
+  // 集計は、記録にある分より少なくならない
+  d.b=Math.max(d.b,cntk(d,'b'));d.r=Math.max(d.r,cntk(d,'r'));d.sui=Math.max(d.sui,sum(d.log.map(e=>e.sui)));
+  d.side=d.side.map((v,i)=>Math.max(v,d.log.filter(e=>e.side===i).length));
+  for(const k of['b','r'])for(let c=0;c<6;c++){const v=logged(d,k,c),q=k+'a';if(c)d[q][c-1]=Math.max(d[q][c-1],v);else d.w[q]=Math.max(d.w[q],v)}
+  const n=[];for(const k of['b','r'])for(let i=0,j=0,m=Math.min(d[k]-cntk(d,k),250);i<m;i++){while(ids.has('u'+k+j))j++;const id='u'+k+j;ids.add(id);n.push({id,k,g:0,sui:0,lamp:-1,side:-1,x:false})}
+  d.log=[...n,...d.log];d.b=Math.max(d.b,cntk(d,'b'));d.r=Math.max(d.r,cntk(d,'r'));
+  return d};
+const cntk=(s,k)=>s.log.filter(e=>e.k===k).length,logged=(s,k,c)=>s.log.filter(e=>e.k===k&&!e.x&&e.lamp===c).length,exc=s=>s.log.filter(e=>e.x).length;
+
+// ===== 計算（ベイズの定理）。各要素の「その設定でこの結果になる度合い」を対数で足す =====
+function judge(s){
+  const B=s.b0+s.b,R=s.r0+s.r,G=s.g,own=Math.max(0,G-s.g0),f=[],six=fn=>[0,1,2,3,4,5].map(fn);
+  const bin=(k,n,p)=>k*L(p)+(n-k)*L(1-p);
+  if(G>0&&B+R<=G){
+    f.push({k:'BIG確率',n:'BIGの確率の目安',v:BIG.map(x=>'1/'+x),d:rate(G,B),l:six(i=>bin(B,G,1/BIG[i]))});
+    f.push({k:'REG確率',n:'REGの確率の目安',v:REG.map(x=>'1/'+x),d:rate(G,R),l:six(i=>bin(R,G-B,(1/REG[i])/(1-1/BIG[i])))});
+  }
+  const sn=sum(s.side);
+  if(sn)f.push({k:'REG中サイドランプ',n:'青＋緑が出る割合の目安',v:SIDE.map(a=>Math.round((a[0]+a[2])/sum(a)*100)+'%'),d:`${sn}回（青＋緑 ${s.side[0]+s.side[2]}・黄＋赤 ${s.side[1]+s.side[3]}・虹 ${s.side[4]}）`,l:six(i=>sum(s.side.map((c,j)=>c*L(SIDE[i][j]/sum(SIDE[i])))))});
+  // 白を数えていれば「見た回数」=白+色つき。白が0なら、残りのボーナスはすべて白とみなす
+  const seen=(k,own)=>{const c=sum(s[k]);return s.w[k]?s.w[k]+c:c?Math.max(own,c):0};
+  {const n=seen('ra',s.r);if(n)f.push({k:'REG後ランプ',n:'色つきになる割合の目安',v:RA.map(a=>sum(a).toFixed(1)+'%'),d:`${n}回中 色つき${sum(s.ra)}回`,l:six(i=>sum(s.ra.map((c,j)=>c?c*L(Math.max(RA[i][j]/100,1e-6)):0))+(n-sum(s.ra))*L(1-sum(RA[i])/100))})}
+  // BIG後の色別の値は集計のぶれが大きいため、色を問わず点灯した回数だけを使う
+  {const k=sum(s.ba),n=seen('ba',Math.max(0,s.b-exc(s)));if(n)f.push({k:'BIG後ランプ',n:'色つきになる割合の目安',v:BA.map(a=>sum(a).toFixed(1)+'%'),d:`${n}回中 色つき${k}回`,l:six(i=>bin(k,n,sum(BA[i])/100))})}
+  if(s.use.sui&&s.b){const n=s.b*BIG_G;if(s.sui<=n)f.push({k:'BIG中スイカ',n:'スイカの確率の目安',v:SUIKA.map(x=>'1/'+x.toFixed(1)),d:rate(n,s.sui),l:six(i=>bin(s.sui,n,1/SUIKA[i]))})}
+  if(s.use.bell&&own&&s.bell<=own)f.push({k:'ベル',n:'ベルの確率の目安',v:BELL.map(x=>'1/'+x.toFixed(2)),d:rate(own,s.bell,2),l:six(i=>bin(s.bell,own,1/BELL[i]))});
+  let w=PRI[s.pri][1]||s.own;if(!sum(w))w=PRI.flat[1];
+  const lp=six(i=>(w[i]?L(w[i]):-Infinity)+sum(f.map(x=>x.l[i]))),m=Math.max(...lp),e=lp.map(x=>E(x-m)),t=sum(e),p=e.map(x=>x/t);
+  for(const x of f){const mx=Math.max(...x.l),q=x.l.map(v=>E(v-mx));x.x=(q[3]+q[4]+q[5])/(q[0]+q[1]+q[2])}
+  return{p,f,w,hi:p[3]+p[4]+p[5],pay:sum(p.map((v,i)=>v*PAY[i])),B,R,G,own};
+}
+const rate=(n,k,d=0)=>k?`1/${(n/k).toFixed(d)}（${n}Gで${k}回）`:`${n}Gで0回`;
+const pc=v=>v>.995?'99%以上':v>0&&v<.005?'1%未満':Math.round(v*100)+'%';
+
+// ===== 状態と保存 =====
+const KC='hana_tensho_now_v1',KP='hana_tensho_pending_v1';
+let opened=null,down=false,S=blank(),past=[],tab='count',col=null,rows=null,pend=[],dbt,busy=false,again=false,dbs='wait',arm={};
+const ls=(k,v)=>{try{if(v===undefined){const t=localStorage.getItem(k);try{return JSON.parse(t)}catch(e){localStorage.setItem(k+'_broken_'+Date.now(),t);return null}}localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return null}};
+async function push(){if(!col)return;if(busy){again=true;return}busy=true;try{await col.doc('current').set({kind:'now',s:JSON.parse(JSON.stringify(S))})}catch(e){}busy=false;if(again){again=false;push()}}
+function keep(){S.t=Math.max(Date.now(),S.t+1);ls(KC,S);clearTimeout(dbt);dbt=setTimeout(push,1200)}
+function act(fn){past.push(JSON.stringify(S));if(past.length>200)past.shift();fn();keep();show()}
+
+// ===== ボーナスの記録。集計（回数・ランプ・スイカ）と常に同時に増減させる =====
+const add=(o,k,n)=>{o[k]=Math.max(0,Math.min(99999,o[k]+n))},byId=id=>S.log.find(e=>e.id===id);
+let seq=0;const entry=k=>({id:'e'+Date.now().toString(36)+(seq++).toString(36)+Math.random().toString(36).slice(2,6),k,g:0,sui:0,lamp:-1,side:-1,x:false});
+// 集計 = 記録の合計 + 「どの回か不明な分」（以前に合計だけ入れたもの）。不明な分は、記録が埋まるにつれて置き換わる
+const recs={side:()=>[0,1,2,3,4].map(c=>S.log.filter(e=>e.side===c).length),b:()=>[0,1,2,3,4,5].map(c=>logged(S,'b',c)),r:()=>[0,1,2,3,4,5].map(c=>logged(S,'r',c))};
+const tot=q=>q==='side'?[...S.side]:[S.w[q+'a'],...S[q+'a']];
+function loose(){const o={};for(const q in recs){const l=recs[q]();o[q]=tot(q).map((v,i)=>Math.max(0,v-l[i]))}return o}
+function retot(lo,q,c){ // c=いま選んだ色。不明な分にその色があれば優先して置き換える
+  for(const k in recs){const l=recs[k](),cap=k==='side'?S.r:k==='b'?S.b-exc(S):S.r,a=lo[k];
+    while(sum(a)&&sum(l)+sum(a)>cap){const i=k===q&&c>=0&&a[c]?c:a.indexOf(Math.max(...a));a[i]--}
+    const t=l.map((v,i)=>v+a[i]);if(k==='side')S.side=t;else{S.w[k+'a']=t[0];S[k+'a']=t.slice(1)}}}
+// 合計だけ先に入っていた回（idがeで始まらない）に色を入れたときは、不明な分から置き換える
+function edit(fn,q,c,old){const lo=loose();if(old&&lo[q][c]>0)lo[q][c]--;fn();retot(lo,q,c)}
+const setLamp=(e,c)=>edit(()=>{e.lamp=e.lamp===c?-1:c},e.k,c,e.id[0]!=='e'&&e.lamp<0),setSide=(e,c)=>edit(()=>{e.side=e.side===c?-1:c},'side',c,e.id[0]!=='e'&&e.side<0),setX=e=>edit(()=>{e.x=!e.x});
+function setSui(e,n){const lo=S.sui-sum(S.log.map(y=>y.sui));e.sui+=n;if(!(n>0&&lo>0&&e.id[0]!=='e'))add(S,'sui',n);S.use.sui=true}
+function drop(e){edit(()=>{add(S,e.k,-1);if(e.sui)add(S,'sui',-e.sui);S.log=S.log.filter(y=>y!==e)})}
+
+// ===== 画面 =====
+$('petals').innerHTML=[0,72,144,216,288].map(a=>`<path transform="rotate(${a})" d="M0 0C-52-18-56-78-22-90C-10-98 2-84 8-92C34-96 52-40 0 0Z" fill="#ff5f7a" stroke="#ffb3c0" stroke-width="2"/><path transform="rotate(${a})" d="M0-10Q-8-40-6-70M4-12Q14-40 14-64" stroke="#c8102e" stroke-width="3" fill="none" stroke-linecap="round"/>`).join('')+'<circle r="17" fill="#8d0a20"/>';
+$('bars').innerHTML=[1,2,3,4,5,6].map(i=>`<div><small></small><i></i>設定${i}</div>`).join('');
+$('step').innerHTML=[-10,10,50,100,500].map(n=>`<button data-g="${n}">${n>0?'+':'−'}${Math.abs(n)}</button>`).join('');
+const counter=(k,n,c)=>`<div class="cnt ${c}"><button class="plus" data-c="${k}" aria-label="${n}を1回足す"><span>${n}</span><b id="n-${k}">0</b></button><span class="rate" id="q-${k}"></span><button class="minus" data-m="${k}" aria-label="${n}を1回減らす">−</button></div>`;
+$('bonus').innerHTML=[['b','BIG','big'],['r','REG','reg']].map(([k,n,c])=>`<div class="cnt ${c}"><button class="plus" data-c="${k}" aria-label="${n}を1回記録する"><span>${n}</span><b id="n-${k}">0</b></button><span class="rate" id="q-${k}" style="grid-column:1/-1"></span></div>`).join('');
+$('koyaku').innerHTML=counter('bell','ベル','')+`<div><label for="bn">まとめて入力<input id="bn" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></label><button class="pill" data-u="bell" style="width:100%;margin-top:8px"></button></div>`;
+$('prior').innerHTML=Object.entries(PRI).map(([k,v])=>`<button class="pill" data-p="${k}">${v[0]}</button>`).join('');
+$('cust').innerHTML=[1,2,3,4,5,6].map(i=>`<label for="o${i}">設定${i}<input id="o${i}" type="text" inputmode="numeric" autocomplete="off"></label>`).join('');
+{
+ const tb=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`,n=[0,1,2,3,4,5],lt=a=>tb(['設定',...COL],n.map(i=>[i+1,...a[i].map(v=>v?v.toFixed(2)+'%':'–')]));
+ $('table').innerHTML=`<section><h2>ボーナス確率と機械割</h2><p class="s">機種情報サイト（P-WORLD、パチ7ほか）で一致した値</p>${tb(['設定','BIG','REG','合算','機械割'],n.map(i=>[i+1,'1/'+BIG[i],'1/'+REG[i],'1/'+GOU[i],PAY[i]+'%']))}</section>
+<section><h2>小役</h2><p class="s">攻略サイトの独自調査値。スイカはBIG 1回を24ゲームとして計算します。</p>${tb(['設定','BIG中スイカ','ベル'],n.map(i=>[i+1,'1/'+SUIKA[i].toFixed(1),'1/'+BELL[i].toFixed(2)]))}</section>
+<section><h2>REG中のサイドランプ</h2><p class="s">シミュレーターアプリの集計値（各設定100万ゲーム）を載せたサイトの値。虹は出現回数が少なく、誤差が大きい値です。</p>${lt(SIDE)}</section>
+<section><h2>REG後のトップパネル</h2><p class="s">同じくアプリの集計値。「–」は出現なし。</p>${lt(RA)}</section>
+<section><h2>BIG後のトップパネル</h2><p class="s">同じくアプリの集計値。色ごとの差はぶれが大きいため、判別には5色の合計だけを使います。</p>${lt(BA)}</section>
+<section><h2>数え方</h2><p>BIG中は、サイドランプが赤か緑にフラッシュしたらスイカとチェリーを狙います。</p><p>REG中は、左リール中段に白7をビタ押しします。スイカがそろったら、サイドランプの色をそのREGの記録に入れます。</p><p>設定変更後の1回目のBIG後は、設定に関係なく点灯しやすいとされています。そのBIGの記録で「朝一1回目なのでランプを判別から除く」を押してください。</p></section>
+<section><h2>結果の見方</h2><p>表示は確率による推測で、設定を保証しません。サイドランプは3000ゲーム以上を目安に見るよう勧めるサイトが複数あります。</p><p class="s">出典: ${[['P-WORLD','https://www.p-world.co.jp/machine/database/9501'],['パチ7','https://pachiseven.jp/machines/6428'],['ぽこすろっと','https://www.nankaikoya.jp/hanahana-houou-tensho/'],['jug123','https://jug123.com/tensyospec/'],['hanaslot','https://hanaslot.net/hanahanahouou'],['slotiger','https://slotiger-course.com/hanahana-houou/']].map(([a,b])=>`<a href="${b}">${a}</a>`).join('、')}。このアプリはメーカーと関係のない個人用ツールです。</p></section>`;
+}
+const setv=(id,v)=>{const e=$(id);if(document.activeElement!==e)e.value=v||''};
+const warn=(e,t)=>{e.hidden=!t;e.textContent=t||''};
+function show(){
+  const r=judge(S),top=r.p.indexOf(Math.max(...r.p)),any=r.f.length>0;
+  $('hi').textContent=pc(r.hi);$('hi').className=r.hi>.995?'lg':'';
+  const o=r.p[0]+r.p[2]+r.p[4];
+  $('say').textContent=!any?'ゲーム数を入れて、ボーナスやランプをタップすると計算します。':`最有力は設定${top+1}。機械割目安 ${r.pay.toFixed(1)}%。${r.G<3000?'まだデータが少なめです。':`奇数設定 ${pc(o)}、偶数設定 ${pc(1-o)}。`}`;
+  [...$('bars').children].forEach((d,i)=>{d.children[0].textContent=(r.p[i]*100).toFixed(r.p[i]<.0995?1:0);d.children[1].style.setProperty('--h',r.p[i]*100+'%');d.className=any&&i===top?'hit':''});
+  $('m1').innerHTML=`設定4以上<b>${pc(r.hi)}</b>`;$('m2').innerHTML=any?`最有力<b>設定${top+1}</b>`:'入力すると計算します';
+  const j=S.ra.findLastIndex(x=>x>0);
+  $('sure').hidden=j<0;if(j>=0)$('sure').textContent=j===4?'REG後ランプの虹: 設定6が濃厚':`REG後ランプの${COL[j]}: 設定${j+2}以上が濃厚`;
+  setv('g',S.g);setv('g0',S.g0);setv('b0',S.b0);setv('r0',S.r0);setv('bn',S.bell);S.own.forEach((v,i)=>setv('o'+(i+1),v));if(document.activeElement!==$('memo'))$('memo').value=S.memo;
+  for(const k of['b','r','bell'])$('n-'+k).textContent=S[k];
+  const q=(n,k,d=0)=>k&&n>0?'1/'+(n/k).toFixed(d):'–';
+  $('q-b').textContent=`計${r.B}回 ${q(r.G,r.B)}`;$('q-r').textContent=`計${r.R}回 ${q(r.G,r.R)}`;$('q-bell').textContent=q(r.own,S.bell,2);
+  const un={sui:'スイカ',bell:'ベル'};
+  document.querySelectorAll('[data-u]').forEach(b=>{const k=b.dataset.u,on=S.use[k];b.setAttribute('aria-pressed',on);b.textContent=k==='sui'?(on?'スイカを判別に使う':'スイカは判別に使わない'):on?'判別に使う':'使わない';b.setAttribute('aria-label',un[k]+' '+b.textContent)});
+  showAgg(r,q);
+  document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===S.pri));$('cust').hidden=S.pri!=='own';
+  warn($('w1'),S.g0>S.g?'現在の総ゲーム数が、打ち始めより少なくなっています。':(r.B+r.R>r.G&&(r.B+r.R))?'総ゲーム数を入れると、ボーナス確率も計算に入ります。':'');
+  warn($('w2'),S.use.sui&&S.sui>S.b*BIG_G?'スイカの回数がBIGのゲーム数を超えています。':'');warn($('w3'),S.use.bell&&S.bell>0&&S.bell>r.own?'ベルの回数が、自分で回したゲーム数を超えています。':'');
+  const tag=x=>x.x>1.05?'高設定寄り':x.x<.95?'低設定寄り':'差なし',by=(g)=>r.f.filter(x=>tag(x)===g).sort((a,b)=>Math.abs(L(b.x))-Math.abs(L(a.x))).map(x=>x.k),up=by('高設定寄り'),dn=by('低設定寄り'),lead=[...r.f].filter(x=>tag(x)!=='差なし').sort((a,b)=>Math.abs(L(b.x))-Math.abs(L(a.x)));
+  $('m3').textContent=lead.length?'根拠: '+lead.slice(0,3).map(x=>x.k.replace('REG中サイドランプ','サイドランプ').replace('BIG中スイカ','スイカ')+(x.x>1?'↑':'↓')).join('　'):'';
+  $('wsum').textContent=!any?'まだ入力がありません。':[up.length?`高設定寄りの材料は${up.join('、')}。`:'高設定寄りの材料はありません。',dn.length?`低設定寄りの材料は${dn.join('、')}。`:'低設定寄りの材料はありません。'].join('');
+  const lk=(q,v)=>`<div class="lk">${q.map((y,i)=>`<div class="${y>.999?'m':''}"><i style="--h:${(y*100).toFixed(1)}%"></i>設定${i+1}<span>${v[i]}</span></div>`).join('')}</div>`,wm=Math.max(...r.w);
+  $('why').innerHTML=any?r.f.map(x=>{const v=x.x,t=v>=99?'99倍以上':v>=.095?v.toFixed(v<10?1:0)+'倍':'0.1倍未満',m=Math.max(...x.l);return`<li><div class="t"><b>${x.k}</b><em class="${v>1.05?'up':v<.95?'dn':''}">${tag(x)} ${t}</em></div><div>今の結果: ${x.d}</div>${lk(x.l.map(y=>E(y-m)),x.v)}<div class="s">棒の下の値: ${x.n}</div></li>`}).join('')+`<li><div class="t"><b>お店の設定の入り方</b><em>${S.pri==='flat'?'影響なし':'結果に反映中'}</em></div><div>「${PRI[S.pri][0]}」を選択中</div>${lk(r.w.map(y=>y/wm),r.w.map(y=>Math.round(y/sum(r.w)*100)+'%'))}<div class="s">棒の下の値: 仮に決めた、設定が入る割合</div></li>`:'';
+  $('undo').disabled=!past.length;showLog();
+}
+const chip=c=>`<i class="dot ${c?'c'+(c-1):'cw'}"></i>${c?COL[c-1]:'白'}`,comma=n=>n.toLocaleString('ja-JP');
+function nth(s){const n={b:0,r:0},o={};for(const e of order(s))o[e.id]=++n[e.k];return o}
+// 古い順。ゲーム数が未入力の記録は、位置がわからないので最後にまとめる
+const order=s=>[...s.log.filter(e=>e.g).sort((a,b)=>a.g-b.g),...s.log.filter(e=>!e.g)];
+// 間隔は、全ボーナスのゲーム数がそろっているときだけ出す（抜けがあると実際より長く見えるため）
+function gaps(s){const o={},l=order(s);if(l.some(e=>!e.g)||s.b>cntk(s,'b')||s.r>cntk(s,'r'))return o;let p=s.g0;l.forEach((e,i)=>{if(i||!s.g0)o[e.id]=e.g-p;p=e.g});return o}
+const line=e=>[e.k==='b'?'スイカ'+e.sui:e.side<0?'':'サイド '+chip(e.side+1),e.lamp<0?'':'終了後 '+chip(e.lamp)+(e.x?'（除外）':'')].filter(Boolean).join('　')||'ランプ未入力';
+function editor(e,pl,ttl){
+  const b=(a,c,on,t)=>`<button class="${c}" data-e="${e.id}" ${a} aria-pressed="${on}">${t}</button>`;
+  return`<div class="ed"><h3>${ttl}</h3><div class="f"><label for="eg-${pl}">当たったゲーム数（総ゲーム数）</label></div><div class="gr"><input id="eg-${pl}" data-eg="${e.id}" type="text" inputmode="numeric" autocomplete="off" placeholder="未入力" value="${e.g||''}"><button data-e="${e.id}" data-now ${S.g?'':'hidden'}>${comma(S.g)}Gを使う</button></div>
+${e.k==='b'?`<div class="f">BIG中のスイカ</div><div class="sw"><button data-e="${e.id}" data-sui="-1" aria-label="スイカを減らす">−</button><b>${e.sui}</b><button data-e="${e.id}" data-sui="1" aria-label="スイカを足す">+</button></div>`:`<div class="f">REG中のサイドランプ</div><div class="pick p5">${COL.map((c,i)=>b(`data-side="${i}"`,'c'+i,e.side===i,c)).join('')}</div>`}
+<div class="f">終了後のトップパネル</div><div class="pick">${['白',...COL].map((c,i)=>b(`data-lamp="${i}"`,i?'c'+(i-1):'cw',e.lamp===i,c)).join('')}</div>
+${e.k==='b'?`<button class="pill" data-e="${e.id}" data-x aria-pressed="${e.x}" style="width:100%;margin-top:10px;white-space:normal">${e.x?'朝一1回目のためランプを除外中':'朝一1回目なのでランプを判別から除く'}</button>`:''}
+<button data-e="${e.id}" data-kill style="width:100%;margin-top:8px;font-size:14px;font-weight:700">${arm.id==='k'+e.id?'もう一度押すと削除':'この1回を削除'}</button></div>`}
+const NM={b:'BIG',r:'REG'};
+function showAgg(r,q){
+  const miss=S.log.filter(e=>!e.g||e.lamp<0||(e.k==='r'&&e.side<0)).length;$('todo').hidden=!miss;$('todo').textContent=`未入力がある記録 ${miss}回を見る`;
+  const cell=v=>`<td${v?'':' class="z"'}>${v}</td>`,ba=tot('b'),ra=tot('r'),half=k=>!S.w[k+'a']&&sum(S[k+'a']);
+  const ex=S.log.filter(e=>e.x&&e.lamp>=0),lo=loose(),lost=sum(lo.side)+sum(lo.b)+sum(lo.r);
+  $('agg').innerHTML=`<table class="sum"><tr><th></th><th>回数</th><th>確率</th></tr>${[['BIG',r.B],['REG',r.R],['合計',r.B+r.R]].map(([n,v])=>`<tr><td>${n}</td>${cell(v)}<td>${q(r.G,v)}</td></tr>`).join('')}<tr><td>BIG中スイカ</td>${cell(S.sui)}<td>${q(S.b*BIG_G,S.sui)}</td></tr></table>${S.b?`<p class="s">スイカの平均は、BIG ${S.b}回で設定1が約${(S.b*BIG_G/SUIKA[0]).toFixed(1)}回、設定6が約${(S.b*BIG_G/SUIKA[5]).toFixed(1)}回。</p>`:''}
+<table class="sum"><tr><th>ランプ</th>${['白',...COL].map((c,i)=>`<th>${chip(i)}</th>`).join('')}</tr><tr><td>REG中</td><td class="z wd">なし</td>${S.side.map(cell).join('')}</tr><tr><td>REG後</td>${ra.map(cell).join('')}</tr><tr><td>BIG後</td>${ba.map(cell).join('')}</tr></table>${[S.b0||S.r0?`BIG・REGの回数には、打ち始める前の分（BIG ${S.b0}・REG ${S.r0}）を含みます。`:'',ex.length?`朝一1回目として除いたBIG後ランプ: ${ex.map(e=>chip(e.lamp)).join('、')}`:'',lost?`どの回か未入力のランプが${lost}回分あります。記録に色を入れると、その分から置き換わります。`:'',half('b')||half('r')?'白が0回の欄は、残りのボーナスをすべて白とみなして計算しています。':''].filter(Boolean).map(t=>`<p class="s">${t}</p>`).join('')}`;
+}
+function showLog(){
+  if(document.activeElement?.dataset.eg)return; // ゲーム数の入力中は作り直さない
+  const n=nth(S),g=gaps(S),l=S.log.at(-1);
+  $('last').innerHTML=l?editor(l,'a',`最後に記録したボーナス: ${NM[l.k]}${l.g?' '+comma(l.g)+'G':''}`):'';
+
+  const row=e=>`<div class="rec"><button data-row="${e.id}" aria-expanded="${opened===e.id}"><span class="tag${e.k}">${NM[e.k]}</span><span>${e.g?`<b>${comma(e.g)}G</b>`:'<b>–</b> ゲーム数未入力'}<span class="s">${line(e)}</span></span><span class="s">${e.id in g?'間隔 '+comma(g[e.id])+'G':''}</span></button>${opened===e.id?editor(e,'b',`${NM[e.k]}${e.g?' '+n[e.id]+'回目':''}`):''}</div>`;
+  const no=S.log.filter(e=>!e.g).reverse(),ok=order(S).filter(e=>e.g).reverse();
+  $('ll').innerHTML=S.log.length?no.map(row).join('')+ok.map(row).join(''):'<p>まだありません。「カウント」でBIGかREGをタップすると、ここに残ります。</p>';
+}
+addEventListener('pointerdown',()=>{down=true},true);for(const x of['pointerup','pointercancel'])addEventListener(x,()=>{down=false},true);
+let egOn=false;
+document.addEventListener('focusin',e=>{if(e.target.dataset?.eg)egOn=false});
+document.addEventListener('input',e=>{const x=e.target.dataset?.eg&&byId(e.target.dataset.eg);if(!x)return;if(!egOn){past.push(JSON.stringify(S));egOn=true}byId(e.target.dataset.eg).g=int(e.target.value);keep();show()});
+document.addEventListener('focusout',e=>{const id=e.target.dataset?.eg;if(!id)return;const x=byId(id);if(egOn&&x&&x.g>S.g){S.g=x.g;keep()}const w=()=>down?setTimeout(w,150):show();setTimeout(w,300)});
+function go(t){tab=t;for(const k of['count','log','history','table'])$(k).hidden=k!==t;document.querySelectorAll('nav [data-t]').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('undo').style.visibility=t==='count'||t==='log'?'':'hidden';scrollTo(0,0);if(t==='history')hist()}
+const all=()=>{const m=new Map();for(const x of[...(rows||[]),...pend])if(x&&x.id)m.set(String(x.id),x);return[...m.values()].sort((a,b)=>(+b.at||0)-(+a.at||0))};
+function hist(){
+  $('hs').textContent=dbs==='wait'?'保存先に接続しています。':dbs==='on'?(pend.length?`${pend.length}件はこの端末だけにあります。次に開いたときにもう一度送ります。`:'自分のClaudeアカウントに保存しています。'):window.claude?.use?'保存先につながらないため、この端末の中だけに保存しています。':'このスマホの中だけに保存しています。ときどき下の「全部の記録をコピー」で控えを取ってください。';
+  const a=all();
+  $('hl').innerHTML=a.length?a.map(x=>{const s=clean(x.s),r=judge(s),d=new Date(+x.at||0);return`<div class="hist"><div class="hd"><b>${esc(s.memo||'メモなし')}</b><span class="s">${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}</span></div><span class="n">設定4以上 ${pc(r.hi)}</span><div class="s">${r.G}G　BIG ${r.B}　REG ${r.R}　最有力 設定${r.p.indexOf(Math.max(...r.p))+1}</div>${s.log.length?`<details><summary>ボーナスの記録 ${s.log.length}回</summary>${order(s).map(e=>`<div class="s">${NM[e.k]} ${e.g?comma(e.g)+'G':'ゲーム数未入力'}　${line(e)}</div>`).join('')}</details>`:''}<div class="row"><button data-open="${esc(x.id)}">続きから開く</button><button data-del="${esc(x.id)}">${arm.id===String(x.id)?'もう一度押すと削除':'削除'}</button></div></div>`}).join(''):'<p>まだありません。「カウント」の一番下から保存できます。</p>';
+}
+async function flush(){if(!col)return;for(const x of[...pend]){try{await col.doc(x.id).set({kind:'log',at:x.at,s:x.s});rows=[...(rows||[]).filter(y=>y.id!==x.id),x];pend=pend.filter(y=>y.id!==x.id);ls(KP,pend)}catch(e){break}}if(tab==='history')hist()}
+const unpack=t=>{try{t=String(t).trim();if(!t.startsWith('HANA1:'))return null;const o=JSON.parse(t.slice(6));if(!o||typeof o!=='object')return null;const f=s=>s&&(s.g||s.b||s.r||s.log.length)?s:null;
+  return{now:f(clean(o.now)),log:(Array.isArray(o.log)?o.log:[]).filter(x=>x&&/^s\d{1,20}$/.test(x.id)&&x.s).slice(0,2000).map(x=>({id:x.id,at:Number(x.at)||0,s:clean(x.s)}))}}catch(e){return null}};
+let at;const once=(k,fn,on,off)=>{clearTimeout(at);if(arm.id===k){arm={};fn();return}arm={id:k};on();at=setTimeout(()=>{arm={};off()},4000)};
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.t)return go(d.t);
+  if(b.id==='mini'){go('count');return $('top').scrollIntoView({block:'start'})}
+  if(d.g)return act(()=>add(S,'g',+d.g));
+  if(d.c==='bell')return act(()=>{add(S,'bell',1);S.use.bell=true});
+  if(d.m){if(S.bell)act(()=>add(S,'bell',-1));return}
+  if(d.c||d.add)return act(()=>{const e=entry(d.c||d.add);add(S,e.k,1);S.log.push(e);if(d.add)opened=e.id});
+  if(d.row){opened=opened===d.row?null:d.row;return show()}
+  if(d.e){const e=byId(d.e);if(!e)return;
+    if(d.lamp)return act(()=>setLamp(e,+d.lamp));if(d.side)return act(()=>setSide(e,+d.side));
+    if(d.sui){if(+d.sui<0&&!e.sui)return;return act(()=>setSui(e,+d.sui))}
+    if('x' in d)return act(()=>setX(e));if('now' in d)return act(()=>{e.g=S.g});
+    if('kill' in d)return once('k'+e.id,()=>act(()=>drop(e)),show,show)}
+  if(d.u)return act(()=>{S.use[d.u]=!S.use[d.u]});
+  if(d.p)return act(()=>{S.pri=d.p});
+  if(d.open){const x=all().find(y=>String(y.id)===d.open);if(x){act(()=>{S=clean(x.s)});go('count')}return}
+  if(d.del)return once(d.del,async()=>{const id=d.del,was=rows?.find(y=>y.id===id);pend=pend.filter(y=>y.id!==id);ls(KP,pend);if(was){try{await col.doc(id).delete();rows=(rows||[]).filter(y=>y.id!==id)}catch(e){hist();$('hs').textContent='削除できませんでした。通信を確認して、もう一度お試しください。';return}}hist()},hist,hist);
+  if(b.id==='undo'){if(past.length){S=clean(JSON.parse(past.pop()));keep();show()}return}
+  if(b.id==='save'){if(!judge(S).f.length){$('msg').textContent='ゲーム数などを入れてから保存してください。';return}
+    pend=[...pend,{id:'s'+Date.now(),at:Date.now(),s:JSON.parse(JSON.stringify(S))}];const ok=ls(KP,pend);$('msg').textContent=ok||col?'履歴に保存しました。':'この画面を閉じると消えます。端末に保存できませんでした。';flush();return}
+  if(b.id==='copy'){const t='HANA1:'+JSON.stringify({now:S,log:all().map(x=>({id:x.id,at:x.at,s:x.s}))}),ng=()=>{$('inp').value=t;$('inp').focus();$('inp').select();$('im').textContent='自動でコピーできませんでした。下の欄に出した文字を全部選んでコピーしてください。'};
+    try{navigator.clipboard.writeText(t).then(()=>{$('im').textContent=`コピーしました（今の台と履歴${all().length}件）。`},ng)}catch(e){ng()}return}
+  if(b.id==='load'){const o=unpack($('inp').value);if(!o){$('im').textContent='読み込めませんでした。「全部の記録をコピー」で写した文字を、欠けないように全部貼り付けてください。';return}
+    const run=()=>{const have=new Set(all().map(x=>String(x.id))),n=o.log.filter(x=>!have.has(x.id));pend=[...pend,...n];const ok=ls(KP,pend);if(o.now)act(()=>{S=o.now});$('inp').value='';b.textContent='貼り付けた記録を読み込む';flush();hist();$('im').textContent=ok||col?`読み込みました（${o.now?'今の台と':''}履歴${n.length}件）。`:'読み込みましたが、この端末に保存できませんでした。'};
+    if(!o.now||!judge(S).f.length&&!S.log.length)return run();
+    return once('load',run,()=>{b.textContent='今数えている台と入れ替えます。もう一度押すと実行'},()=>{b.textContent='貼り付けた記録を読み込む'})}
+  if(b.id==='reset')return once('reset',()=>{act(()=>{const o=S;S=blank();S.pri=o.pri;S.own=o.own;opened=null;for(const k in S.use)S.use[k]=o.use[k]});show();b.textContent='数えた内容を消して次の台へ';$('msg').textContent='消しました。「1つ戻す」で元に戻せます。';scrollTo(0,0)},()=>{b.textContent='もう一度押すと消えます'},()=>{b.textContent='数えた内容を消して次の台へ'});
+});
+const typed=(id,fn)=>{let first=true;$(id).addEventListener('focus',()=>{first=true});$(id).addEventListener('input',e=>{if(first){past.push(JSON.stringify(S));first=false}fn(e.target.value);keep();show()});$(id).addEventListener('blur',()=>setTimeout(show))};
+for(const k of['g','g0','b0','r0'])typed(k,v=>{S[k]=int(v)});
+typed('bn',v=>{S.bell=int(v);if(S.bell)S.use.bell=true});typed('memo',v=>{S.memo=v.slice(0,80)});
+[0,1,2,3,4,5].forEach(i=>typed('o'+(i+1),v=>{S.own[i]=int(v)}));
+
+function start(d){
+  const p=ls(KP);if(Array.isArray(p))pend=p.filter(x=>x&&x.id&&x.s);
+  const a=clean(ls(KC)),b=clean(d?.s);S=b.t>a.t?b:a;if(S.g0||S.b0||S.r0)$('sd').open=true;
+  show();go(['count','log','history','table'].includes(d?.tab)?d.tab:'count');connect();
+}
+const take=n=>{if(n.t>S.t){past.push(JSON.stringify(S));S=n;ls(KC,S);show()}};
+async function connect(){
+  const use=window.claude?.use;const end=setTimeout(()=>{if(dbs==='wait'){dbs='off';if(tab==='history')hist()}},10000);
+  try{
+    const[db,user]=use?await Promise.all([claude.use('db'),claude.use('user')]):[];const id=user&&await user.id();
+    if(!db||!id)throw 0;
+    const c=db.collection('data/users/'+id);
+    c.onSnapshot(s=>{
+      const l=[];let cur=null;for(const x of s.docs){const v=x.data();if(x.id==='current')cur=v;else if(v?.kind==='log')l.push({id:x.id,at:v.at,s:v.s})}
+      rows=l;dbs='on';
+      if(!s.metadata?.fromCache&&!col){col=c;const n=clean(cur?.s);if(S.t>n.t)push();else take(n);flush()}else if(!s.metadata?.fromCache&&cur)take(clean(cur.s));
+      if(tab==='history')hist();
+    },()=>{dbs='off';if(tab==='history')hist()});
+  }catch(e){dbs='off';if(tab==='history')hist()}
+}
+const h=window.claude?.hot;h?.snapshot?.(()=>({s:JSON.parse(JSON.stringify(S)),tab}));
+h?.ready?h.ready(start):start(h?.data??{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});
+}
+</script></body></html>
