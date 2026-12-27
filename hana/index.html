@@ -113,7 +113,7 @@ a{color:var(--ac)}
 <section><h2>控えと引っ越し</h2><p class="s">今の台の記録と履歴を、文字にしてコピーします。メモ帳などに貼れば控えになり、別の版や別のスマホに移すときにも使えます。</p>
 <button class="go" id="copy">全部の記録をコピー</button>
 <div id="ob" hidden><p class="s" id="cm" role="status" style="margin:8px 0"></p><textarea id="out" rows="4" readonly aria-label="コピーする記録の文字"></textarea></div>
-<label for="inp" style="margin-top:14px">コピーした記録を貼り付け<textarea id="inp" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label><button id="load" style="width:100%;font-weight:700;margin-top:8px">貼り付けた記録を読み込む</button><p class="s" id="im" role="status" style="margin-top:8px"></p></section></div>
+<label for="inp" style="margin-top:14px">コピーした記録を貼り付け<textarea id="inp" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label><button id="load" style="width:100%;font-weight:700;margin-top:8px">貼り付けた記録を読み込む</button><button id="clr" style="width:100%;margin-top:8px">貼り付け欄を空にする</button><p class="s" id="im" role="status" style="margin-top:8px"></p></section></div>
 <div id="table" hidden></div>
 </main>
 <nav aria-label="画面の切り替え"><div><button data-t="count">カウント</button><button data-t="log">記録</button><button data-t="history">履歴</button><button data-t="table">数値表</button><button id="undo">1つ戻す</button></div></nav>
@@ -316,9 +316,20 @@ function hist(){
 async function flush(){if(!col)return;for(const x of[...pend]){try{await col.doc(x.id).set({kind:'log',at:x.at,s:x.s});rows=[...(rows||[]).filter(y=>y.id!==x.id),x];pend=pend.filter(y=>y.id!==x.id);ls(KP,pend)}catch(e){break}}if(tab==='history')hist()}
 // 引っ越し用: 初期値と同じ項目を省いて短くする（読むときは clean が初期値を補う）
 const lean=s=>{const d=blank(),o={w:s.w};for(const k in d)if(k!=='w'&&k!=='log'&&JSON.stringify(s[k])!==JSON.stringify(d[k]))o[k]=s[k];o.log=s.log.map(e=>{const x={id:e.id,k:e.k,n:e.n};if(e.g)x.g=e.g;if(e.u)x.u=true;if(e.sui)x.sui=e.sui;if(e.lamp>=0)x.lamp=e.lamp;if(e.side>=0)x.side=e.side;if(e.x)x.x=true;return x});return o};
-const unpack=t=>{try{t=String(t).trim();const at=t.indexOf('HANA1:');if(at<0)return null;t=t.slice(at,t.lastIndexOf('}')+1);const o=JSON.parse(t.slice(6));if(!o||typeof o!=='object')return null;const f=s=>s&&(s.g||s.b||s.r||s.log.length)?s:null;
-  return{now:f(clean(o.now)),log:(Array.isArray(o.log)?o.log:[]).filter(x=>x&&/^s\d{1,20}$/.test(x.id)&&x.s).slice(0,2000).map(x=>({id:x.id,at:Number(x.at)||0,s:clean(x.s)}))}}catch(e){return null}};
-let at;const once=(k,fn,on,off)=>{clearTimeout(at);if(arm.id===k){arm={};fn();return}arm={id:k};on();at=setTimeout(()=>{arm={};off()},4000)};
+// 貼り付けた文字から記録を探す。前の文字が残っていても、続けて貼っても、読める部分を使う（今の台は最後のもの、履歴は全部）
+function unpack(t){
+  const scan=t=>{const out=[];let from=0;for(;;){const m=/HANA1|\{\s*"(?:now|log)"\s*:/g;m.lastIndex=from;const h=m.exec(t);if(!h)return out;
+      const a=t.indexOf('{',h.index);if(a<0)return out;let d=0,q=false,e=-1;
+      for(let i=a;i<t.length;i++){const c=t[i];if(q){if(c==='\\')i++;else if(c==='"')q=false}else if(c==='"')q=true;else if(c==='{')d++;else if(c==='}'&&!--d){e=i+1;break}}
+      from=h.index+5;if(e>0)try{const o=JSON.parse(t.slice(a,e));if(o&&typeof o==='object'&&(o.now||Array.isArray(o.log))){out.push(o);from=e}}catch(x){}}};
+  try{t=String(t);let L=scan(t);
+    if(!L.length)L=scan(t.replace(/[\u200b-\u200f\u2060\ufeff\r\n]/g,'').replace(/[\u00a0\u3000]/g,' ').replace(/[\u201c-\u201f\u2033\uff02]/g,'"')); // コピーの途中で混ざった文字を直す
+    const f=s=>s&&(s.g||s.b||s.r||s.log.length)?s:null,o={now:null,log:[]},ids=new Set();
+    for(const x of L){o.now=f(clean(x.now))||o.now;for(const y of(Array.isArray(x.log)?x.log:[]).slice(0,2000))if(y&&/^s\d{1,20}$/.test(y.id)&&y.s&&!ids.has(y.id)){const c=clean(y.s);if(c){ids.add(y.id);o.log.push({id:y.id,at:Number(y.at)||0,s:c})}}}
+    return o.now||o.log.length?o:null}catch(e){return null}}
+const why=t=>{t=t.trim();if(!t)return'欄が空です。コピーした文字を貼り付けてください。';const n=`（貼り付けた文字: ${comma(t.length)}文字、先頭は「${t.slice(0,8)}」）`;
+  return'読み込めませんでした。'+(/HANA1/.test(t)?'文字の途中か終わりが欠けています。':'先頭の「HANA1:」の部分がありません。')+'「貼り付け欄を空にする」を押してから、もう一度全部コピーして貼り付けてください。'+n};
+let at;const once=(k,fn,on,off,ms=4000)=>{clearTimeout(at);if(arm.id===k){arm={};fn();return}arm={id:k};on();at=setTimeout(()=>{arm={};off()},ms)};
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(document.activeElement?.dataset.eg&&document.activeElement!==b)document.activeElement.blur();/* iPhoneはボタンを押しても入力欄が選ばれたままになる */if(!d.row&&d.f!=='b')$('lm').textContent='';
@@ -349,10 +360,12 @@ document.addEventListener('click',e=>{
     $('ob').hidden=false;o.value='HANA1:'+JSON.stringify({now:lean(S),log:all().map(x=>({id:x.id,at:x.at,s:lean(clean(x.s))}))});$('cm').textContent=`自動でコピーできませんでした。${how.slice(how.indexOf('下の'))}`;
     o.focus();o.setSelectionRange(0,o.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(ok)done();
     try{navigator.clipboard.writeText(o.value).then(done,()=>{})}catch(e){}return}
-  if(b.id==='load'){const o=unpack($('inp').value);if(!o){$('im').textContent='読み込めませんでした。「全部の記録をコピー」で写した文字を、欠けないように全部貼り付けてください。';return}
-    const run=()=>{const have=new Set(all().map(x=>String(x.id))),n=o.log.filter(x=>!have.has(x.id));pend=[...pend,...n];const ok=ls(KP,pend);if(o.now)act(()=>{S=o.now});$('inp').value='';b.textContent='貼り付けた記録を読み込む';flush();hist();$('im').textContent=ok||col?`読み込みました（${o.now?'今の台と':''}履歴${n.length}件）。`:'読み込みましたが、この端末に保存できませんでした。'};
+  if(b.id==='load'){const o=unpack($('inp').value);if(!o){$('im').textContent=why($('inp').value);return}
+    const sz=x=>`${comma(x.g)}G・BIG${x.b0+x.b}・REG${x.r0+x.r}`;
+    const run=()=>{const have=new Set(all().map(x=>String(x.id))),n=o.log.filter(x=>!have.has(x.id));pend=[...pend,...n];const ok=ls(KP,pend);if(o.now)act(()=>{S=o.now});$('inp').value='';b.textContent='貼り付けた記録を読み込む';flush();hist();$('im').textContent=ok||col?'読み込みました。'+(o.now?`今の台（${sz(o.now)}）は「カウント」と「記録」に入りました。`:'')+(n.length?`履歴に${n.length}件足しました。`:o.log.length?'履歴は、すべて入っていたので変わりません。':''):'読み込みましたが、この端末に保存できませんでした。'};
     if(!o.now||!judge(S).f.length&&!S.log.length)return run();
-    return once('load',run,()=>{b.textContent='今数えている台と入れ替えます。もう一度押すと実行'},()=>{b.textContent='貼り付けた記録を読み込む'})}
+    return once('load',run,()=>{b.textContent='もう一度押すと入れ替えます';$('im').textContent=`今数えている台（${sz(S)}）を、貼り付けた台（${sz(o.now)}）と入れ替えます。`},()=>{b.textContent='貼り付けた記録を読み込む';$('im').textContent='入れ替えていません。読み込むときは、続けて2回押してください。'},10000)}
+  if(b.id==='clr'){$('inp').value='';$('im').textContent='';$('inp').focus();return}
   if(b.id==='reset')return once('reset',()=>{act(()=>{const o=S;S=blank();fmsg='';ed=null;S.pri=o.pri;S.own=o.own;opened=null;for(const k in S.use)S.use[k]=o.use[k]});show();b.textContent='数えた内容を消して次の台へ';$('msg').textContent='消しました。「1つ戻す」で元に戻せます。';scrollTo(0,0)},()=>{b.textContent='もう一度押すと消えます'},()=>{b.textContent='数えた内容を消して次の台へ'});
 });
 const typed=(id,fn)=>{let first=true;$(id).addEventListener('focus',()=>{first=true});$(id).addEventListener('input',e=>{if(first){past.push(JSON.stringify(S));first=false}fn(e.target.value);keep();show()});$(id).addEventListener('blur',()=>setTimeout(show))};

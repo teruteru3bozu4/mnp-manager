@@ -1,5 +1,5 @@
 // 更新のたびに CACHE_NAME の番号を上げる（上げないと端末に古い版が残ることがある）
-const CACHE_NAME='hana-tensho-v4';
+const CACHE_NAME='hana-tensho-v5';
 const CORE=['./','./index.html','./manifest.webmanifest','./num.woff2','./apple-touch-icon.png','./icon-192.png','./icon-512.png'];
 const WAIT_MS=3000; // 通信がこの時間より遅いときは、保存済みの画面を出す
 
