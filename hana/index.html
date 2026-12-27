@@ -67,7 +67,8 @@ details{margin-top:8px}summary::before{content:'＋';margin-right:4px}details[op
 .sum td,.sum th{text-align:center;padding:8px 2px}.sum td{font:400 17px/1.2 var(--num)}.sum td:first-child,.sum th:first-child{text-align:left;font-family:inherit;font-size:14px;font-weight:700}.sum .z{opacity:.4}.sum .wd{font-family:inherit;font-size:13px}#todo{width:100%;font-weight:700;font-size:14px;margin-bottom:10px;padding:8px 12px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;margin-bottom:8px}
 th,td{padding:7px 5px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}
-.ed{border:2px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}.ed h3{font-size:16px;margin:0 0 6px;line-height:1.4}.ed .f{font-size:14px;font-weight:700;margin:10px 0 4px}
+.ed{border:2px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}.ty{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ty button{min-height:60px;font:400 24px/1 var(--num);border:2px solid var(--line);background:none}.ty [data-k=b][aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.ty [data-k=r][aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--acink)}.ed .sv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:14px}.ed .sv .go{margin:0;min-height:54px;font-size:17px}.ed .sv .go:disabled{background:var(--soft);color:var(--sub)}.ed .sv button:last-child{padding:0 14px;font-size:14px;font-weight:700}#form .ed{margin-top:0}#fm{font-weight:700;margin:10px 0 0;color:var(--ac)}#fm:empty{display:none}#tl{margin:10px 0 0;font-weight:700;font-size:15px}#tl b{font:400 20px/1.3 var(--num);margin:0 2px}
+.ed h3{font-size:16px;margin:0 0 6px;line-height:1.4}.ed .f{font-size:14px;font-weight:700;margin:10px 0 4px}
 .ed .gr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.ed .gr button{padding:0 12px;font-size:14px;font-weight:700}
 .pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.pick.p5{grid-template-columns:repeat(5,minmax(0,1fr))}.pick button{color:#fff;font-weight:700;padding:0;min-height:48px;line-height:1.15}.pick .c1{color:#33260a}.pick .cw{background:#fff;color:#2b080f;border:2px solid #b98d94}
 .pick [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}.pick [aria-pressed=true]::after{content:"✓";display:block;font-size:13px}
@@ -87,7 +88,7 @@ a{color:var(--ac)}
 <button id="mini" type="button"><span class="ml"><span id="m1"></span><span id="m2"></span></span><span id="m3"></span></button>
 <main class="wrap">
 <div id="count">
-<section><h2>ボーナスを記録</h2><p class="s">引いたらタップし、すぐ下の欄にその1回の内容を入れます。</p><div class="two" id="bonus"></div><div id="last"></div></section>
+<section><h2>ボーナスを記録</h2><p class="s">内容を入れて「保存」を押すと、集計と判別に入ります。</p><div id="form"></div><p id="fm" role="status"></p><p id="tl"></p></section>
 <section><h2>ゲーム数</h2><p class="s">データカウンターの総ゲーム数</p>
 <input id="g" type="text" inputmode="numeric" autocomplete="off" aria-label="現在の総ゲーム数" placeholder="0">
 <div class="step" id="step"></div>
@@ -107,7 +108,7 @@ a{color:var(--ac)}
 <section><h2>お店の設定の入り方</h2><p class="s">同じ台データでも、設定の入りやすさで結果が変わります。割合は仮の目安です。</p><div id="prior"></div><div id="cust" class="three" style="margin-top:10px" hidden></div></section>
 <section><h2>この台を保存</h2><label for="memo">店名・台番号・メモ<input id="memo" type="text" maxlength="80" autocomplete="off"></label><button class="go" id="save">履歴に保存</button><p class="s" id="msg" role="status" style="margin-top:8px"></p><button id="reset" style="width:100%;font-weight:700">数えた内容を消して次の台へ</button></section>
 </div>
-<div id="log" hidden><section><h2>ボーナスの記録</h2><p class="s">行をタップすると、内容を直せます。変更は集計と判別にすぐ反映されます。</p><div class="two"><button class="pill" data-add="b">BIGを追加</button><button class="pill" data-add="r">REGを追加</button></div><div id="ll" style="margin-top:8px"></div></section></div>
+<div id="log" hidden><section><h2>ボーナスの記録</h2><p class="s">行をタップすると、内容を直せます。直したあと「保存」を押すと、集計と判別に入ります。追加は「カウント」の入力欄から行います。</p><div id="lm" class="warn" role="status"></div><div id="ll" style="margin-top:8px"></div></section></div>
 <div id="history" hidden><section><h2>履歴</h2><p class="s" id="hs"></p><div id="hl"></div></section>
 <section><h2>控えと引っ越し</h2><p class="s">今の台の記録と履歴を、文字にしてコピーします。メモ帳などに貼れば控えになり、別の版や別のスマホに移すときにも使えます。</p>
 <button class="go" id="copy">全部の記録をコピー</button>
@@ -129,13 +130,16 @@ const RA=[[0,0,0,0,0],[1.17,0,0,0,0],[1.15,1.07,0,0,0],[2.63,1.42,1.26,0,0],[2.3
 const BA=[[4.16,3.56,1.93,1.96,.03],[4.48,3.71,2.71,1.68,.20],[4.15,4.12,2.71,2.23,.05],[5.56,4.73,2.90,1.85,.08],[5.60,4.26,3.18,2.17,.15],[5.90,5.17,3.26,2.17,.36]];
 const PRI={flat:['均等',[1,1,1,1,1,1]],low:['低設定が多い',[40,25,15,10,6,4]],high:['イベント日',[15,12,17,22,18,16]],own:['自分で決める',null]};
 const sum=a=>a.reduce((x,y)=>x+y,0),Z=()=>[0,0,0,0,0];
-const blank=()=>({g:0,g0:0,b0:0,r0:0,b:0,r:0,bell:0,sui:0,side:Z(),ra:Z(),ba:Z(),w:{ra:0,ba:0},use:{bell:false,sui:false},pri:'flat',own:[1,1,1,1,1,1],memo:'',log:[],t:0});
+// 入力欄の書きかけ。「保存」を押すまで集計に入れない
+const nd=()=>({k:null,g:0,sui:0,lamp:-1,side:-1,x:false});
+const blank=()=>({g:0,g0:0,b0:0,r0:0,b:0,r:0,bell:0,sui:0,side:Z(),ra:Z(),ba:Z(),w:{ra:0,ba:0},use:{bell:false,sui:false},pri:'flat',own:[1,1,1,1,1,1],memo:'',log:[],draft:nd(),t:0});
 const int=v=>{const n=parseInt(String(v??'').replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[^0-9]/g,''),10);return n>0?Math.min(n,99999):0};
 // 保存データは型と範囲を確かめてから使う
 const clean=o=>{const d=blank();if(!o||typeof o!=='object')return d;for(const k of['g','g0','b0','r0','b','r','bell','sui'])d[k]=int(o[k]);for(const k of['side','ra','ba'])if(Array.isArray(o[k]))d[k]=d[k].map((_,i)=>int(o[k][i]));for(const k in d.use)d.use[k]=!!o.use?.[k];if(o.w)for(const k in d.w)d.w[k]=int(o.w[k]);else{if(o.use?.ra)d.w.ra=Math.max(0,d.r-sum(d.ra));if(o.use?.ba)d.w.ba=Math.max(0,d.b-(o.asa?1:0)-sum(d.ba))}/* 白がなかった版の記録は、残りを白とみなす */if(Object.hasOwn(PRI,o.pri))d.pri=o.pri;if(Array.isArray(o.own))d.own=d.own.map((_,i)=>int(o.own[i]));d.memo=String(o.memo??'').slice(0,80);d.t=Number(o.t)||0;
   // 記録: k=種類 g=当たったゲーム数(0は未入力) sui=スイカ lamp=終了後(-1未入力,0白,1〜5色) side=REG中(-1未入力,0〜4色) x=ランプを判別から除く
   const ids=new Set(),pick=(v,m)=>Number.isInteger(v)&&v>=0&&v<=m?v:-1;
   if(Array.isArray(o.log))for(const e of o.log.slice(-500)){const id=String(e?.id??'');if(!/^[\w-]{1,40}$/.test(id)||ids.has(id)||(e.k!=='b'&&e.k!=='r'))continue;ids.add(id);d.log.push({id,k:e.k,g:int(e.g),sui:e.k==='b'?int(e.sui):0,lamp:pick(e.lamp,5),side:e.k==='r'?pick(e.side,4):-1,x:e.k==='b'&&!!e.x})}
+  const f=o.draft;if(f&&typeof f==='object')d.draft={k:f.k==='b'||f.k==='r'?f.k:null,g:int(f.g),sui:int(f.sui),lamp:pick(f.lamp,5),side:pick(f.side,4),x:!!f.x};
   // 集計は、記録にある分より少なくならない
   d.b=Math.max(d.b,cntk(d,'b'));d.r=Math.max(d.r,cntk(d,'r'));d.sui=Math.max(d.sui,sum(d.log.map(e=>e.sui)));
   d.side=d.side.map((v,i)=>Math.max(v,d.log.filter(e=>e.side===i).length));
@@ -172,7 +176,7 @@ const pc=v=>v>.995?'99%以上':v>0&&v<.005?'1%未満':Math.round(v*100)+'%';
 
 // ===== 状態と保存 =====
 const KC='hana_tensho_now_v1',KP='hana_tensho_pending_v1';
-let opened=null,down=false,S=blank(),past=[],tab='count',col=null,rows=null,pend=[],dbt,busy=false,again=false,dbs='wait',arm={};
+let opened=null,ed=null,fmsg='',down=false,S=blank(),past=[],tab='count',col=null,rows=null,pend=[],dbt,busy=false,again=false,dbs='wait',arm={};
 const ls=(k,v)=>{try{if(v===undefined){const t=localStorage.getItem(k);try{return JSON.parse(t)}catch(e){localStorage.setItem(k+'_broken_'+Date.now(),t);return null}}localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return null}};
 async function push(){if(!col)return;if(busy){again=true;return}busy=true;try{await col.doc('current').set({kind:'now',s:JSON.parse(JSON.stringify(S))})}catch(e){}busy=false;if(again){again=false;push()}}
 function keep(){S.t=Math.max(Date.now(),S.t+1);ls(KC,S);clearTimeout(dbt);dbt=setTimeout(push,1200)}
@@ -191,8 +195,15 @@ function retot(lo,q,c){ // c=いま選んだ色。不明な分にその色があ
     const t=l.map((v,i)=>v+a[i]);if(k==='side')S.side=t;else{S.w[k+'a']=t[0];S[k+'a']=t.slice(1)}}}
 // 合計だけ先に入っていた回（idがeで始まらない）に色を入れたときは、不明な分から置き換える
 function edit(fn,q,c,old){const lo=loose();if(old&&lo[q][c]>0)lo[q][c]--;fn();retot(lo,q,c)}
-const setLamp=(e,c)=>edit(()=>{e.lamp=e.lamp===c?-1:c},e.k,c,e.id[0]!=='e'&&e.lamp<0),setSide=(e,c)=>edit(()=>{e.side=e.side===c?-1:c},'side',c,e.id[0]!=='e'&&e.side<0),setX=e=>edit(()=>{e.x=!e.x});
-function setSui(e,n){const lo=S.sui-sum(S.log.map(y=>y.sui));e.sui+=n;if(!(n>0&&lo>0&&e.id[0]!=='e'))add(S,'sui',n);S.use.sui=true}
+const putLamp=(e,c)=>edit(()=>{e.lamp=c},e.k,c,e.id[0]!=='e'&&e.lamp<0),putSide=(e,c)=>edit(()=>{e.side=c},'side',c,e.id[0]!=='e'&&e.side<0),setX=e=>edit(()=>{e.x=!e.x});
+function putSui(e,n){while(e.sui!==n){const up=n>e.sui,lo=S.sui-sum(S.log.map(y=>y.sui));e.sui+=up?1:-1;if(!(up&&lo>0&&e.id[0]!=='e'))add(S,'sui',up?1:-1)}}
+// 入力欄の内容(f)を1件の記録(e)に入れ、集計を合わせる
+function commit(e,f){
+  if(e.k==='b'){if(e.x!==f.x)setX(e);if(e.sui!==f.sui){putSui(e,f.sui);S.use.sui=true}}
+  else if(e.side!==f.side)putSide(e,f.side);
+  if(e.lamp!==f.lamp)putLamp(e,f.lamp);
+  e.g=f.g;if(f.g>S.g)S.g=f.g}
+const same=(e,f)=>e.g===f.g&&e.lamp===f.lamp&&(e.k==='b'?e.sui===f.sui&&e.x===f.x:e.side===f.side);
 function drop(e){edit(()=>{add(S,e.k,-1);if(e.sui)add(S,'sui',-e.sui);S.log=S.log.filter(y=>y!==e)})}
 
 // ===== 画面 =====
@@ -200,7 +211,7 @@ $('petals').innerHTML=[0,72,144,216,288].map(a=>`<path transform="rotate(${a})" 
 $('bars').innerHTML=[1,2,3,4,5,6].map(i=>`<div><small></small><i></i>設定${i}</div>`).join('');
 $('step').innerHTML=[-10,10,50,100,500].map(n=>`<button data-g="${n}">${n>0?'+':'−'}${Math.abs(n)}</button>`).join('');
 const counter=(k,n,c)=>`<div class="cnt ${c}"><button class="plus" data-c="${k}" aria-label="${n}を1回足す"><span>${n}</span><b id="n-${k}">0</b></button><span class="rate" id="q-${k}"></span><button class="minus" data-m="${k}" aria-label="${n}を1回減らす">−</button></div>`;
-$('bonus').innerHTML=[['b','BIG','big'],['r','REG','reg']].map(([k,n,c])=>`<div class="cnt ${c}"><button class="plus" data-c="${k}" aria-label="${n}を1回記録する"><span>${n}</span><b id="n-${k}">0</b></button><span class="rate" id="q-${k}" style="grid-column:1/-1"></span></div>`).join('');
+
 $('koyaku').innerHTML=counter('bell','ベル','')+`<div><label for="bn">まとめて入力<input id="bn" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></label><button class="pill" data-u="bell" style="width:100%;margin-top:8px"></button></div>`;
 $('prior').innerHTML=Object.entries(PRI).map(([k,v])=>`<button class="pill" data-p="${k}">${v[0]}</button>`).join('');
 $('cust').innerHTML=[1,2,3,4,5,6].map(i=>`<label for="o${i}">設定${i}<input id="o${i}" type="text" inputmode="numeric" autocomplete="off"></label>`).join('');
@@ -220,15 +231,15 @@ function show(){
   const r=judge(S),top=r.p.indexOf(Math.max(...r.p)),any=r.f.length>0;
   $('hi').textContent=pc(r.hi);$('hi').className=r.hi>.995?'lg':'';
   const o=r.p[0]+r.p[2]+r.p[4];
-  $('say').textContent=!any?'ゲーム数を入れて、ボーナスやランプをタップすると計算します。':`最有力は設定${top+1}。機械割目安 ${r.pay.toFixed(1)}%。${r.G<3000?'まだデータが少なめです。':`奇数設定 ${pc(o)}、偶数設定 ${pc(1-o)}。`}`;
+  $('say').textContent=!any?'ゲーム数を入れて、ボーナスを記録すると計算します。':`最有力は設定${top+1}。機械割目安 ${r.pay.toFixed(1)}%。${r.G<3000?'まだデータが少なめです。':`奇数設定 ${pc(o)}、偶数設定 ${pc(1-o)}。`}`;
   [...$('bars').children].forEach((d,i)=>{d.children[0].textContent=(r.p[i]*100).toFixed(r.p[i]<.0995?1:0);d.children[1].style.setProperty('--h',r.p[i]*100+'%');d.className=any&&i===top?'hit':''});
   $('m1').innerHTML=`設定4以上<b>${pc(r.hi)}</b>`;$('m2').innerHTML=any?`最有力<b>設定${top+1}</b>`:'入力すると計算します';
   const j=S.ra.findLastIndex(x=>x>0);
   $('sure').hidden=j<0;if(j>=0)$('sure').textContent=j===4?'REG後ランプの虹: 設定6が濃厚':`REG後ランプの${COL[j]}: 設定${j+2}以上が濃厚`;
   setv('g',S.g);setv('g0',S.g0);setv('b0',S.b0);setv('r0',S.r0);setv('bn',S.bell);S.own.forEach((v,i)=>setv('o'+(i+1),v));if(document.activeElement!==$('memo'))$('memo').value=S.memo;
-  for(const k of['b','r','bell'])$('n-'+k).textContent=S[k];
+  for(const k of['bell'])$('n-'+k).textContent=S[k];
   const q=(n,k,d=0)=>k&&n>0?'1/'+(n/k).toFixed(d):'–';
-  $('q-b').textContent=`計${r.B}回 ${q(r.G,r.B)}`;$('q-r').textContent=`計${r.R}回 ${q(r.G,r.R)}`;$('q-bell').textContent=q(r.own,S.bell,2);
+  $('tl').innerHTML=`BIG<b id="n-b">${S.b}</b>回 ${q(r.G,r.B)}　REG<b id="n-r">${S.r}</b>回 ${q(r.G,r.R)}　合算 ${q(r.G,r.B+r.R)}`;$('q-bell').textContent=q(r.own,S.bell,2);
   const un={sui:'スイカ',bell:'ベル'};
   document.querySelectorAll('[data-u]').forEach(b=>{const k=b.dataset.u,on=S.use[k];b.setAttribute('aria-pressed',on);b.textContent=k==='sui'?(on?'スイカを判別に使う':'スイカは判別に使わない'):on?'判別に使う':'使わない';b.setAttribute('aria-label',un[k]+' '+b.textContent)});
   showAgg(r,q);
@@ -249,14 +260,16 @@ const order=s=>[...s.log.filter(e=>e.g).sort((a,b)=>a.g-b.g),...s.log.filter(e=>
 // 間隔は、全ボーナスのゲーム数がそろっているときだけ出す（抜けがあると実際より長く見えるため）
 function gaps(s){const o={},l=order(s);if(l.some(e=>!e.g)||s.b>cntk(s,'b')||s.r>cntk(s,'r'))return o;let p=s.g0;l.forEach((e,i)=>{if(i||!s.g0)o[e.id]=e.g-p;p=e.g});return o}
 const line=e=>[e.k==='b'?'スイカ'+e.sui:e.side<0?'':'サイド '+chip(e.side+1),e.lamp<0?'':'終了後 '+chip(e.lamp)+(e.x?'（除外）':'')].filter(Boolean).join('　')||'ランプ未入力';
-function editor(e,pl,ttl){
-  const b=(a,c,on,t)=>`<button class="${c}" data-e="${e.id}" ${a} aria-pressed="${on}">${t}</button>`;
-  return`<div class="ed"><h3>${ttl}</h3><div class="f"><label for="eg-${pl}">当たったゲーム数（総ゲーム数）</label></div><div class="gr"><input id="eg-${pl}" data-eg="${e.id}" type="text" inputmode="numeric" autocomplete="off" placeholder="未入力" value="${e.g||''}"><button data-e="${e.id}" data-now ${S.g?'':'hidden'}>${comma(S.g)}Gを使う</button></div>
-${e.k==='b'?`<div class="f">BIG中のスイカ</div><div class="sw"><button data-e="${e.id}" data-sui="-1" aria-label="スイカを減らす">−</button><b>${e.sui}</b><button data-e="${e.id}" data-sui="1" aria-label="スイカを足す">+</button></div>`:`<div class="f">REG中のサイドランプ</div><div class="pick p5">${COL.map((c,i)=>b(`data-side="${i}"`,'c'+i,e.side===i,c)).join('')}</div>`}
-<div class="f">終了後のトップパネル</div><div class="pick">${['白',...COL].map((c,i)=>b(`data-lamp="${i}"`,i?'c'+(i-1):'cw',e.lamp===i,c)).join('')}</div>
-${e.k==='b'?`<button class="pill" data-e="${e.id}" data-x aria-pressed="${e.x}" style="width:100%;margin-top:10px;white-space:normal">${e.x?'朝一1回目のためランプを除外中':'朝一1回目なのでランプを判別から除く'}</button>`:''}
-<button data-e="${e.id}" data-kill style="width:100%;margin-top:8px;font-size:14px;font-weight:700">${arm.id==='k'+e.id?'もう一度押すと削除':'この1回を削除'}</button></div>`}
 const NM={b:'BIG',r:'REG'};
+function editor(f,pl,ttl){
+  const b=(a,c,on,t)=>`<button class="${c}" data-f="${pl}" ${a} aria-pressed="${on}">${t}</button>`,a=pl==='a';
+  return`<div class="ed">${a?`<div class="ty">${b('data-k="b"','',f.k==='b','BIG')}${b('data-k="r"','',f.k==='r','REG')}</div>`:`<h3>${ttl}</h3>`}
+<div class="f"><label for="eg-${pl}">当たったゲーム数（総ゲーム数）</label></div><div class="gr"><input id="eg-${pl}" data-eg="${pl}" type="text" inputmode="numeric" autocomplete="off" placeholder="未入力" value="${f.g||''}"><button data-f="${pl}" data-now ${S.g?'':'hidden'}>${comma(S.g)}Gを使う</button></div>
+${f.k==='b'?`<div class="f">BIG中のスイカ</div><div class="sw"><button data-f="${pl}" data-sui="-1" aria-label="スイカを減らす">−</button><b>${f.sui}</b><button data-f="${pl}" data-sui="1" aria-label="スイカを足す">+</button></div>`:f.k==='r'?`<div class="f">REG中のサイドランプ</div><div class="pick p5">${COL.map((c,i)=>b(`data-side="${i}"`,'c'+i,f.side===i,c)).join('')}</div>`:''}
+<div class="f">終了後のトップパネル</div><div class="pick">${['白',...COL].map((c,i)=>b(`data-lamp="${i}"`,i?'c'+(i-1):'cw',f.lamp===i,c)).join('')}</div>
+${f.k==='b'?`<button class="pill" data-f="${pl}" data-x aria-pressed="${f.x}" style="width:100%;margin-top:10px;white-space:normal">${f.x?'朝一1回目のためランプを除外':'朝一1回目なのでランプを判別から除く'}</button>`:''}
+<div class="sv"><button class="go" data-f="${pl}" data-save ${f.k?'':'disabled'}>${f.k?(a?NM[f.k]+'を保存':'保存'):'BIGかREGを選択'}</button><button data-f="${pl}" data-clear>${a?'消す':'やめる'}</button></div>
+${a?'':`<button data-f="b" data-kill style="width:100%;margin-top:8px;font-size:14px;font-weight:700">${arm.id==='k'+f.id?'もう一度押すと削除':'この1回を削除'}</button>`}</div>`}
 function showAgg(r,q){
   const miss=S.log.filter(e=>!e.g||e.lamp<0||(e.k==='r'&&e.side<0)).length;$('todo').hidden=!miss;$('todo').textContent=`未入力がある記録 ${miss}回を見る`;
   const cell=v=>`<td${v?'':' class="z"'}>${v}</td>`,ba=tot('b'),ra=tot('r'),half=k=>!S.w[k+'a']&&sum(S[k+'a']);
@@ -266,18 +279,18 @@ function showAgg(r,q){
 }
 function showLog(){
   if(document.activeElement?.dataset.eg)return; // ゲーム数の入力中は作り直さない
-  const n=nth(S),g=gaps(S),l=S.log.at(-1);
-  $('last').innerHTML=l?editor(l,'a',`最後に記録したボーナス: ${NM[l.k]}${l.g?' '+comma(l.g)+'G':''}`):'';
+  const n=nth(S),g=gaps(S);if(opened&&!byId(opened))opened=ed=null;
+  $('form').innerHTML=editor(S.draft,'a');$('fm').textContent=fmsg;
 
-  const row=e=>`<div class="rec"><button data-row="${e.id}" aria-expanded="${opened===e.id}"><span class="tag${e.k}">${NM[e.k]}</span><span>${e.g?`<b>${comma(e.g)}G</b>`:'<b>–</b> ゲーム数未入力'}<span class="s">${line(e)}</span></span><span class="s">${e.id in g?'間隔 '+comma(g[e.id])+'G':''}</span></button>${opened===e.id?editor(e,'b',`${NM[e.k]}${e.g?' '+n[e.id]+'回目':''}`):''}</div>`;
+  const row=e=>`<div class="rec"><button data-row="${e.id}" aria-expanded="${opened===e.id}"><span class="tag${e.k}">${NM[e.k]}</span><span>${e.g?`<b>${comma(e.g)}G</b>`:'<b>–</b> ゲーム数未入力'}<span class="s">${line(e)}</span></span><span class="s">${e.id in g?'間隔 '+comma(g[e.id])+'G':''}</span></button>${opened===e.id?editor(ed,'b',`${NM[e.k]}${e.g?' '+n[e.id]+'回目':''}`):''}</div>`;
   const no=S.log.filter(e=>!e.g).reverse(),ok=order(S).filter(e=>e.g).reverse();
-  $('ll').innerHTML=S.log.length?no.map(row).join('')+ok.map(row).join(''):'<p>まだありません。「カウント」でBIGかREGをタップすると、ここに残ります。</p>';
+  $('ll').innerHTML=S.log.length?no.map(row).join('')+ok.map(row).join(''):'<p>まだありません。「カウント」の入力欄から保存すると、ここに残ります。</p>';
 }
 addEventListener('pointerdown',()=>{down=true},true);for(const x of['pointerup','pointercancel'])addEventListener(x,()=>{down=false},true);
 let egOn=false;
 document.addEventListener('focusin',e=>{if(e.target.dataset?.eg)egOn=false});
-document.addEventListener('input',e=>{const x=e.target.dataset?.eg&&byId(e.target.dataset.eg);if(!x)return;if(!egOn){past.push(JSON.stringify(S));egOn=true}byId(e.target.dataset.eg).g=int(e.target.value);keep();show()});
-document.addEventListener('focusout',e=>{const id=e.target.dataset?.eg;if(!id)return;const x=byId(id);if(egOn&&x&&x.g>S.g){S.g=x.g;keep()}const w=()=>down?setTimeout(w,150):show();setTimeout(w,300)});
+document.addEventListener('input',e=>{const q=e.target.dataset?.eg;if(!q)return;if(q==='b'){if(ed)ed.g=int(e.target.value);return}if(!egOn){past.push(JSON.stringify(S));egOn=true}fmsg='';S.draft.g=int(e.target.value);keep();show()});
+document.addEventListener('focusout',e=>{if(!e.target.dataset?.eg)return;const w=()=>down?setTimeout(w,150):show();setTimeout(w,300)});
 function go(t){tab=t;for(const k of['count','log','history','table'])$(k).hidden=k!==t;document.querySelectorAll('nav [data-t]').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('undo').style.visibility=t==='count'||t==='log'?'':'hidden';scrollTo(0,0);if(t==='history')hist()}
 const all=()=>{const m=new Map();for(const x of[...(rows||[]),...pend])if(x&&x.id)m.set(String(x.id),x);return[...m.values()].sort((a,b)=>(+b.at||0)-(+a.at||0))};
 function hist(){
@@ -293,26 +306,29 @@ const unpack=t=>{try{t=String(t).trim();const at=t.indexOf('HANA1:');if(at<0)ret
 let at;const once=(k,fn,on,off)=>{clearTimeout(at);if(arm.id===k){arm={};fn();return}arm={id:k};on();at=setTimeout(()=>{arm={};off()},4000)};
 
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(document.activeElement?.dataset.eg&&document.activeElement!==b)document.activeElement.blur();/* iPhoneはボタンを押しても入力欄が選ばれたままになる */if(!d.row&&d.f!=='b')$('lm').textContent='';
   if(d.t)return go(d.t);
   if(b.id==='mini'){go('count');return $('top').scrollIntoView({block:'start'})}
   if(d.g)return act(()=>add(S,'g',+d.g));
   if(d.c==='bell')return act(()=>{add(S,'bell',1);S.use.bell=true});
   if(d.m){if(S.bell)act(()=>add(S,'bell',-1));return}
-  if(d.c||d.add)return act(()=>{const e=entry(d.c||d.add);add(S,e.k,1);S.log.push(e);if(d.add)opened=e.id});
-  if(d.row){opened=opened===d.row?null:d.row;return show()}
-  if(d.e){const e=byId(d.e);if(!e)return;
-    if(d.lamp)return act(()=>setLamp(e,+d.lamp));if(d.side)return act(()=>setSide(e,+d.side));
-    if(d.sui){if(+d.sui<0&&!e.sui)return;return act(()=>setSui(e,+d.sui))}
-    if('x' in d)return act(()=>setX(e));if('now' in d)return act(()=>{e.g=S.g});
-    if('kill' in d)return once('k'+e.id,()=>act(()=>drop(e)),show,show)}
-  if(d.u)return act(()=>{S.use[d.u]=!S.use[d.u]});
-  if(d.p)return act(()=>{S.pri=d.p});
-  if(d.open){const x=all().find(y=>String(y.id)===d.open);if(x){act(()=>{S=clean(x.s)});go('count')}return}
-  if(d.del)return once(d.del,async()=>{const id=d.del,was=rows?.find(y=>y.id===id);pend=pend.filter(y=>y.id!==id);ls(KP,pend);if(was){try{await col.doc(id).delete();rows=(rows||[]).filter(y=>y.id!==id)}catch(e){hist();$('hs').textContent='削除できませんでした。通信を確認して、もう一度お試しください。';return}}hist()},hist,hist);
-  if(b.id==='undo'){if(past.length){S=clean(JSON.parse(past.pop()));keep();show()}return}
-  if(b.id==='save'){if(!judge(S).f.length){$('msg').textContent='ゲーム数などを入れてから保存してください。';return}
-    pend=[...pend,{id:'s'+Date.now(),at:Date.now(),s:JSON.parse(JSON.stringify(S))}];const ok=ls(KP,pend);$('msg').textContent=ok||col?'履歴に保存しました。':'この画面を閉じると消えます。端末に保存できませんでした。';flush();return}
+  if(d.row){const go2=()=>{const e=byId(d.row);if(opened===d.row||!e){opened=ed=null}else{opened=e.id;ed={...e}}show()},cur=opened&&byId(opened);
+    if(cur&&ed&&!same(cur,ed))return once('row'+d.row,go2,()=>{$('lm').textContent='保存していない変更があります。もう一度押すと、変更を捨てます。'},()=>{$('lm').textContent=''});return go2()}
+  if(d.f){const a=d.f==='a',f=a?S.draft:ed;if(!f)return;
+    const ch=fn=>{if(a){fmsg='';act(fn)}else{fn();show()}};
+    if(d.k)return ch(()=>{f.k=d.k});
+    if(d.lamp)return ch(()=>{f.lamp=f.lamp===+d.lamp?-1:+d.lamp});if(d.side)return ch(()=>{f.side=f.side===+d.side?-1:+d.side});
+    if(d.sui){if(+d.sui<0&&!f.sui)return;return ch(()=>{f.sui+=+d.sui})}
+    if('x' in d)return ch(()=>{f.x=!f.x});if('now' in d)return ch(()=>{f.g=S.g});
+    if('clear' in d){if(a)return ch(()=>{S.draft=nd()});opened=ed=null;return show()}
+    if('save' in d&&a){if(!f.k)return;return act(()=>{const e=entry(f.k);add(S,e.k,1);S.log.push(e);commit(e,f);S.draft=nd();
+      const miss=[f.g?'':'ゲーム数',f.k==='r'&&f.side<0?'サイドランプ':'',f.lamp<0?'終了後のランプ':''].filter(Boolean);
+      fmsg=`${NM[f.k]} ${cntk(S,f.k)}回目を保存し、集計に入れました。${miss.length?`${miss.join('・')}は未入力です。「記録」からあとで入れられます。`:''}`})}
+    if('save' in d){const e=byId(opened);if(!e)return;const n={...ed};opened=ed=null;act(()=>commit(e,n));$('lm').textContent='保存し、集計に入れました。';return}
+    if('kill' in d){const e=byId(opened);if(!e)return;return once('k'+e.id,()=>{opened=ed=null;act(()=>drop(e))},show,show)}return}
+  if(b.id==='undo'){if(past.length){S=clean(JSON.parse(past.pop()));opened=ed=null;fmsg='';keep();show()}return}
+  if(b.id==='save'){if(!judge(S).f.length){$('msg').textContent='ボーナスなどを記録してから保存してください。';return}
+    pend=[...pend,{id:'s'+Date.now(),at:Date.now(),s:{...JSON.parse(JSON.stringify(S)),draft:nd()}}];const ok=ls(KP,pend),dr=JSON.stringify(S.draft)!==JSON.stringify(nd());$('msg').textContent=ok||col?'履歴に保存しました。'+(dr?'入力途中のボーナスは含まれていません。':''):'この画面を閉じると消えます。端末に保存できませんでした。';flush();return}
   if(b.id==='copy'){ // iPhoneやClaudeアプリの中ではコピーが拒否されることがあるため、2つの方法を試し、文字も必ず画面に出す
     const o=$('out'),how='貼り付けても文字が出ないときは、下の欄を長押しし、「すべてを選択」→「コピー」の順に押してください。',done=()=>{$('cm').textContent=`コピーしました（今の台と履歴${all().length}件）。${how}`};
     $('ob').hidden=false;o.value='HANA1:'+JSON.stringify({now:lean(S),log:all().map(x=>({id:x.id,at:x.at,s:lean(clean(x.s))}))});$('cm').textContent=`自動でコピーできませんでした。${how.slice(how.indexOf('下の'))}`;
@@ -322,7 +338,7 @@ document.addEventListener('click',e=>{
     const run=()=>{const have=new Set(all().map(x=>String(x.id))),n=o.log.filter(x=>!have.has(x.id));pend=[...pend,...n];const ok=ls(KP,pend);if(o.now)act(()=>{S=o.now});$('inp').value='';b.textContent='貼り付けた記録を読み込む';flush();hist();$('im').textContent=ok||col?`読み込みました（${o.now?'今の台と':''}履歴${n.length}件）。`:'読み込みましたが、この端末に保存できませんでした。'};
     if(!o.now||!judge(S).f.length&&!S.log.length)return run();
     return once('load',run,()=>{b.textContent='今数えている台と入れ替えます。もう一度押すと実行'},()=>{b.textContent='貼り付けた記録を読み込む'})}
-  if(b.id==='reset')return once('reset',()=>{act(()=>{const o=S;S=blank();S.pri=o.pri;S.own=o.own;opened=null;for(const k in S.use)S.use[k]=o.use[k]});show();b.textContent='数えた内容を消して次の台へ';$('msg').textContent='消しました。「1つ戻す」で元に戻せます。';scrollTo(0,0)},()=>{b.textContent='もう一度押すと消えます'},()=>{b.textContent='数えた内容を消して次の台へ'});
+  if(b.id==='reset')return once('reset',()=>{act(()=>{const o=S;S=blank();fmsg='';ed=null;S.pri=o.pri;S.own=o.own;opened=null;for(const k in S.use)S.use[k]=o.use[k]});show();b.textContent='数えた内容を消して次の台へ';$('msg').textContent='消しました。「1つ戻す」で元に戻せます。';scrollTo(0,0)},()=>{b.textContent='もう一度押すと消えます'},()=>{b.textContent='数えた内容を消して次の台へ'});
 });
 const typed=(id,fn)=>{let first=true;$(id).addEventListener('focus',()=>{first=true});$(id).addEventListener('input',e=>{if(first){past.push(JSON.stringify(S));first=false}fn(e.target.value);keep();show()});$(id).addEventListener('blur',()=>setTimeout(show))};
 for(const k of['g','g0','b0','r0'])typed(k,v=>{S[k]=int(v)});
